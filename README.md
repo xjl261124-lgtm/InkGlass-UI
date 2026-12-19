@@ -1,7 +1,7 @@
 # InkGlass UI · 墨纸玻璃设计系统
 
 > **Apple HIG Precision × Editorial Kinetic Paper**
-> 一套面向交互实验、自我观测、知识工具与轻量化 Web 应用的**零依赖单文件 UI 设计语言**。
+> 一套**零依赖、可套用任何前端方向的单文件 UI 设计语言**——工具类产品、数据看板、知识社区、个人主页、交互实验皆可直接套用。
 
 ![badge](https://img.shields.io/badge/zero--dependency-single--file-2F80ED) ![badge](https://img.shields.io/badge/light%2Fdark-adaptive-1D1D1F) ![badge](https://img.shields.io/badge/pure-CSS%2FSVG-34C787)
 
@@ -9,7 +9,11 @@
 
 ## 这是什么
 
-InkGlass UI 是一套**可以直接套用的前端视觉设计系统**：既有严格的设计令牌（Design Tokens）、组件库与动效规范，也内置了一个完整的可运行示例 `Self Lab · 自我观测实验室`（12 项心理/认知实验的单文件产品）。
+InkGlass UI 是一套**可以直接套用的前端视觉设计系统**：严格的设计令牌（Design Tokens）、组件库与动效规范，不绑定任何具体业务，任何方向的前端项目都能直接套用。
+
+作为这套系统的落地验证，我们用 InkGlass 做了一个完整的单文件产品 **`Self Lab · 自我观测实验室`**（12 项心理/认知实验）：
+
+![Self Lab · 自我观测实验室](docs/assets/self-lab.png)
 
 它把两套看似对立的视觉基因拧成一股：
 
@@ -122,4 +126,4 @@ InkGlass-UI/
 
 ---
 
-*生成自 `Self Lab · 自我观测实验室` 第 5 版单文件实现，逐项拆解后归档为可复用规范。*
+*示例作品 `Self Lab · 自我观测实验室` 为单文件实现（零依赖），逐项拆解后沉淀为本套可复用规范。*
