@@ -8,7 +8,7 @@
  <meta property="og:type" content="website" />
  <meta property="og:title" content="Self Lab · 自我观测实验室" />
  <meta property="og:description" content="19 项认知偏差、风险博弈、专注警觉与人格心理互动实验，零上传本地存储，支持自评与实测反差分析。" />
- <meta name="twitter:card" content="summary_large_image" />
+ <meta name="twitter:card" content="summary" />
  <meta name="twitter:title" content="Self Lab · 自我观测实验室" />
  <meta name="twitter:description" content="19 项认知偏差、风险博弈、专注警觉与人格心理互动实验，零上传本地存储，支持自评与实测反差分析。" />
  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%23FFFFFF' stroke='%231D1D1F' stroke-width='2.4'/%3E%3Ccircle cx='32' cy='32' r='20' fill='none' stroke='%231D1D1F' stroke-opacity='0.35' stroke-width='1.5' stroke-dasharray='2.5 4'/%3E%3Cellipse cx='32' cy='32' rx='16' ry='8.5' transform='rotate(-35 32 32)' fill='none' stroke='%231D1D1F' stroke-width='2.2'/%3E%3Cellipse cx='32' cy='32' rx='16' ry='8.5' transform='rotate(35 32 32)' fill='none' stroke='%231D1D1F' stroke-width='2.2'/%3E%3Cpath d='M32 7v4M32 53v4M7 32h4M53 32h4' stroke='%231D1D1F' stroke-opacity='0.45' stroke-width='1.6' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='32' r='3.4' fill='%231D1D1F'/%3E%3C/svg%3E" />
@@ -746,7 +746,7 @@
  }
  .recent-list {
  display: grid;
- grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+ grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr));
  gap: 12px;
  }
  .recent-item {
@@ -1953,12 +1953,7 @@
  overflow: hidden;
  transition: opacity 0.28s var(--ease-apple);
  }
- /* 背景图层按 data-backdrop 精准路由；InkGlass 链接严格仅在主页显示 */
- body:not([data-view="lobby"]) .st-link {
- opacity: 0;
- visibility: hidden;
- pointer-events: none;
- }
+ /* 背景图层按 data-backdrop 精准路由 */
  #custom-bg-art,
  #bg-canvas-layer {
  opacity: 0;
@@ -1998,72 +1993,6 @@
  body[data-backdrop="none"] .card {
  background: var(--bg-card) !important;
  }
- .bg-motif {
- position: absolute;
- opacity: 0.92;
- transition: opacity 0.3s ease;
- }
- [data-theme="dark"] .bg-motif { opacity: 0.62; }
- .bg-motif-tl { top: 24px; left: -10px; width: 390px; }
- .bg-motif-tr { top: 10px; right: -10px; width: 410px; }
- .bg-motif-ml { top: 40%; left: 10px; width: 220px; opacity: 0.85; }
- .bg-motif-mr { top: 44%; right: 12px; width: 230px; opacity: 0.85; }
- .bg-motif-bl { bottom: -18px; left: -14px; width: 460px; }
- .bg-motif-br { bottom: -14px; right: -16px; width: 390px; }
-
- /* Crisp frosted floating HTML icon stickers in the backdrop */
- .bg-sticker {
- position: absolute;
- display: inline-flex;
- align-items: center;
- justify-content: center;
- width: 54px;
- height: 54px;
- border-radius: 18px;
- background: rgba(255, 255, 255, 0.86);
- border: 1.5px solid rgba(255, 255, 255, 0.95);
- box-shadow: 0 12px 28px rgba(0, 0, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.05);
- backdrop-filter: blur(12px);
- -webkit-backdrop-filter: blur(12px);
- font-size: 26px;
- line-height: 1;
- opacity: 0.94;
- }
- [data-theme="dark"] .bg-sticker {
- background: rgba(28, 31, 40, 0.78);
- border-color: rgba(255, 255, 255, 0.16);
- box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
- opacity: 0.86;
- }
- .st-pill {
- width: auto;
- height: 36px;
- padding: 0 14px;
- border-radius: 999px;
- gap: 6px;
- font-size: 13px;
- font-weight: 700;
- letter-spacing: 0.01em;
- white-space: nowrap;
- }
- .st-1 { top: 102px; left: 4.5%; transform: rotate(-10deg); color: #2563EB; }
- .st-2 { top: 120px; right: 5%; transform: rotate(9deg); color: #059669; }
- .st-3 { top: 31%; left: 2.2%; transform: rotate(8deg); color: #7C3AED; }
- .st-4 { top: 34%; right: 2.8%; transform: rotate(-9deg); color: #EA580C; }
- .st-5 { top: 58%; left: 3%; transform: rotate(-7deg); color: #E11D48; }
- .st-6 { top: 62%; right: 3.2%; transform: rotate(10deg); color: #0891B2; }
- .st-7 { bottom: 62px; left: 6%; transform: rotate(6deg); color: #D97706; }
- .st-8 { bottom: 56px; right: 5.5%; transform: rotate(-8deg); color: #6366F1; }
- a.st-link, a.st-link:visited {
- position: fixed;
- z-index: 0;
- text-decoration: none;
- color: #6366F1;
- cursor: pointer;
- pointer-events: auto;
- transition: opacity 0.28s var(--ease-apple);
- }
-
  /* Make cards slightly translucent frosted glass so vibrant backdrop gently breathes through */
  .card, .exp-card {
  background: rgba(255, 255, 255, 0.90) !important;
@@ -2074,26 +2003,8 @@
  background: rgba(23, 25, 30, 0.86) !important;
  }
 
- @media (max-width: 960px) {
- .bg-motif-tl { width: 250px; }
- .bg-motif-tr { width: 260px; }
- .bg-motif-bl { width: 300px; }
- .bg-motif-br { width: 250px; }
- .bg-motif-ml, .bg-motif-mr { width: 150px; opacity: 0.6; }
- .bg-sticker { width: 44px; height: 44px; font-size: 21px; border-radius: 14px; }
- .st-pill { width: auto; height: 30px; padding: 0 11px; border-radius: 999px; font-size: 11.5px; }
- .st-3, .st-4 { display: none; }
- }
- @media (max-width: 600px) {
- .bg-motif-tl { width: 195px; top: 44px; left: -24px; }
- .bg-motif-tr { width: 205px; top: 38px; right: -24px; }
- .bg-motif-bl { width: 230px; }
- .bg-motif-br { width: 195px; }
- .bg-motif-ml, .bg-motif-mr { display: none; }
- .st-5, .st-6 { display: none; }
- }
  @media (prefers-reduced-motion: reduce) {
- .inkglass-bg-art *, .st-link { animation: none !important; }
+ .inkglass-bg-art * { animation: none !important; }
  }
 
  /* ==========================================================================
@@ -2434,17 +2345,6 @@
  .seg-btn:active { transform: scale(0.95); }
  .sc-pill:active { transform: scale(0.94); }
 
- /* Floating InkGlass pill subtle hover straighten */
- a.st-link {
- transition: opacity 0.28s var(--ease-apple), transform 0.34s var(--ease-apple), box-shadow 0.28s ease, border-color 0.28s ease;
- }
- a.st-link:hover {
- animation-play-state: paused;
- transform: rotate(0deg) translateY(-3px) scale(1.05);
- border-color: rgba(99, 102, 241, 0.55);
- box-shadow: 0 14px 32px rgba(99, 102, 241, 0.22), 0 2px 8px rgba(0, 0, 0, 0.06);
- }
-
  /* Frosted top-center subtle toast */
  .ink-toast {
  position: fixed;
@@ -2525,8 +2425,7 @@
  .theme-toggle-btn svg,
  .pill-stat svg,
  .brand-icon svg,
- .exp-card::after,
- a.st-link {
+ .exp-card::after {
  animation: none !important;
  transition: none !important;
  }
@@ -4225,6 +4124,9 @@
  list.push(rec);
  all[testId] = list;
  this.saveAll(all);
+ if (typeof QuestionPoolManager !== 'undefined' && Array.isArray(payload.itemIds) && payload.itemIds.length) {
+ QuestionPoolManager.commit(testId, payload.itemIds, Boolean(payload.poolCycled));
+ }
  return rec;
  },
  getAllRecent(limit = 8) {
@@ -4299,14 +4201,20 @@
  const exist = Array.isArray(cur[tid]) ? cur[tid].slice() : [];
  const seenIds = new Set(exist.map(r => r && r.id).filter(Boolean));
  incoming.forEach(item => {
- if (!item || typeof item !== 'object' || !item.id || !item.timestamp) { skipped++; return; }
- if (seenIds.has(item.id)) { skipped++; return; }
- seenIds.add(item.id);
+ if (!item || typeof item !== 'object' || !item.id || typeof item.timestamp !== 'number' || !Number.isFinite(item.timestamp) || !item.metrics || typeof item.metrics !== 'object' || Array.isArray(item.metrics)) {
+ skipped++;
+ return;
+ }
+ const safeId = String(item.id).replace(/['"<>&\\]/g, '').trim();
+ if (!safeId || seenIds.has(safeId)) { skipped++; return; }
+ seenIds.add(safeId);
+ const safeTag = typeof item.contextTag === 'string' ? item.contextTag.replace(/['"<>&\\]/g, '').trim().slice(0, 24) : '';
  exist.push({
  ...item,
+ id: safeId,
  testId: tid,
- timeSlot: item.timeSlot || getTimeSlotLabel(item.timestamp),
- contextTag: item.contextTag || ''
+ timeSlot: (typeof item.timeSlot === 'string' && item.timeSlot.trim()) ? item.timeSlot.trim().slice(0, 12) : getTimeSlotLabel(item.timestamp),
+ contextTag: safeTag
  });
  added++;
  });
@@ -4314,8 +4222,13 @@
  cur[tid] = exist.map((r, idx) => ({ ...r, runNumber: idx + 1 }));
  });
  this.saveAll(cur);
- if (typeof QuestionPoolManager !== 'undefined' && typeof QuestionPoolManager.rebuildFromRecords === 'function') {
+ if (typeof QuestionPoolManager !== 'undefined') {
+ if (typeof QuestionPoolManager.rebuildFromRecords === 'function') {
  Object.keys(cur).forEach(tid => QuestionPoolManager.rebuildFromRecords(tid, cur[tid]));
+ }
+ if (obj.seenPool && typeof obj.seenPool === 'object' && !Array.isArray(obj.seenPool) && typeof QuestionPoolManager.mergePool === 'function') {
+ QuestionPoolManager.mergePool(obj.seenPool);
+ }
  }
  const total = Object.keys(cur).reduce((s, k) => s + (Array.isArray(cur[k]) ? cur[k].length : 0), 0);
  return { added, skipped, total };
@@ -4382,7 +4295,6 @@
  chosen = this.shuffle([...firstPart, ...secondPart]);
  store[poolKey] = { seen: chosen.map(i => i.id), last: chosen.map(i => i.id) };
  }
- this.save(store);
  const remainingAfter = Math.max(0, fullBank.length - store[poolKey].seen.length);
  return { items: chosen, cycled, remainingAfter, total: fullBank.length };
  },
@@ -4417,8 +4329,6 @@
 
  const finalItems = this.shuffle(chosen);
  const nextSeen = cycled ? finalItems.map(i => i.id) : [...seenSet, ...finalItems.map(i => i.id)];
- store[poolKey] = { seen: nextSeen, last: finalItems.map(i => i.id) };
- this.save(store);
  return { items: finalItems, cycled, remainingAfter: Math.max(0, fullBank.length - nextSeen.length), total: fullBank.length };
  },
  /**
@@ -4451,8 +4361,6 @@
 
  const finalItems = this.shuffle(chosen);
  const nextSeen = cycled ? finalItems.map(i => i.id) : [...new Set([...seenSet, ...finalItems.map(i => i.id)])];
- store[poolKey] = { seen: nextSeen, last: finalItems.map(i => i.id) };
- this.save(store);
  return { items: finalItems, cycled, remainingAfter: Math.max(0, fullBank.length - nextSeen.length), total: fullBank.length };
  },
  /**
@@ -4501,9 +4409,40 @@
 
  const finalItems = this.shuffle(chosen);
  const nextSeen = cycled ? finalItems.map(i => i.id) : [...new Set([...seenSet, ...finalItems.map(i => i.id)])];
- store[poolKey] = { seen: nextSeen, last: finalItems.map(i => i.id) };
- this.save(store);
  return { items: finalItems, cycled, remainingAfter: Math.max(0, fullBank.length - nextSeen.length), total: fullBank.length };
+ },
+ /**
+ * 仅在正式交卷时提交本轮题目 ID 到已测池（浏览介绍页/按后退不消耗题池）。
+ */
+ commit(poolKey, itemIds, resetCycle = false) {
+ if (!poolKey || !Array.isArray(itemIds) || !itemIds.length) return;
+ const store = this.load();
+ const entry = store[poolKey] || { seen: [], last: [] };
+ const cleanIds = [...new Set(itemIds.filter(Boolean))];
+ const nextSeen = resetCycle ? cleanIds : [...new Set([...(Array.isArray(entry.seen) ? entry.seen : []), ...cleanIds])];
+ store[poolKey] = { seen: nextSeen, last: cleanIds };
+ this.save(store);
+ },
+ /**
+ * 将备份中的 seenPool 与现有题池安全合并去重（保留旧版无 itemIds 记录的防重复进度）。
+ */
+ mergePool(incomingPool) {
+ if (!incomingPool || typeof incomingPool !== 'object') return;
+ const store = this.load();
+ Object.keys(incomingPool).forEach(k => {
+ if (!TESTS || !TESTS[k]) return;
+ const inc = incomingPool[k];
+ if (!inc || typeof inc !== 'object') return;
+ const incSeen = Array.isArray(inc.seen) ? inc.seen.filter(x => typeof x === 'string' && x) : [];
+ const incLast = Array.isArray(inc.last) ? inc.last.filter(x => typeof x === 'string' && x) : [];
+ const cur = store[k] || { seen: [], last: [] };
+ const mergedSeen = [...new Set([...(Array.isArray(cur.seen) ? cur.seen : []), ...incSeen])];
+ const mergedLast = (Array.isArray(cur.last) && cur.last.length) ? cur.last : incLast;
+ if (mergedSeen.length || mergedLast.length) {
+ store[k] = { seen: mergedSeen, last: mergedLast };
+ }
+ });
+ this.save(store);
  },
  /**
  * 根据删除后剩余的历史记录重建题池（让被删除访客记录抽过的题自动退回未测池）。
@@ -4572,8 +4511,10 @@
 
  const Router = {
  _suppress: false,
+ _lastHandledHash: null,
  setHash(path) {
  const target = path.startsWith('#') ? path : `#${path}`;
+ this._lastHandledHash = target;
  if (window.location.hash === target) return;
  this._suppress = true;
  try {
@@ -4587,8 +4528,26 @@
  }
  setTimeout(() => { this._suppress = false; }, 0);
  },
+ replaceHash(path) {
+ const target = path.startsWith('#') ? path : `#${path}`;
+ this._lastHandledHash = target;
+ if (window.location.hash === target) return;
+ this._suppress = true;
+ try {
+ if (window.history && typeof window.history.replaceState === 'function') {
+ window.history.replaceState(null, '', target);
+ } else {
+ window.location.replace(target);
+ }
+ } catch (e) {
+ try { window.location.hash = target; } catch (e2) {}
+ }
+ setTimeout(() => { this._suppress = false; }, 0);
+ },
  resolve() {
- const raw = (window.location.hash || '').replace(/^#/, '');
+ const curHash = window.location.hash || '#/';
+ this._lastHandledHash = curHash;
+ const raw = curHash.replace(/^#/, '');
  const clean = raw.replace(/^\/+|\/+$/g, '');
  if (!clean) { goLobby({ skipHash: true }); return; }
  const parts = clean.split('/').map(decodeURIComponent);
@@ -4599,10 +4558,14 @@
  goLobby({ skipHash: true });
  },
  bind() {
- window.addEventListener('hashchange', () => {
+ const onNav = () => {
  if (this._suppress) return;
+ const h = window.location.hash || '#/';
+ if (h === this._lastHandledHash) return;
  this.resolve();
- });
+ };
+ window.addEventListener('hashchange', onNav);
+ window.addEventListener('popstate', onNav);
  }
  };
 
@@ -4628,7 +4591,8 @@
  }
 
  function quickReplayProbe(testId) {
- startTest(testId);
+ window.scrollTo({ top: 0, behavior: 'auto' });
+ startTest(testId, { deferRender: true });
  if (testId === 'pvt') startPvtRun();
  else if (testId === 'schulte') startSchulte();
  else if (testId === 'chimp') startChimpRound();
@@ -4805,16 +4769,26 @@
  else if (testId === 'mentalrot') initMentalRot();
  else if (testId === 'biasblind') initBiasBlind();
  else initQuestionnaire(testId);
- if (!opts.skipHash) Router.setHash(`/test/${testId}`);
+ if (!opts.skipHash) {
+ if (opts.replaceHash) Router.replaceHash(`/test/${testId}`);
+ else Router.setHash(`/test/${testId}`);
+ }
+ if (!opts.deferRender) {
  render();
  window.scrollTo({ top: 0, behavior: 'smooth' });
  }
+ }
 
  function openReport(testId, recId, opts = {}) {
+ const fromStage = (AppState.view === 'stage');
  StageCleanup.clearAll();
  const recs = StorageManager.getRecords(testId);
  const cur = recs.find(r => r.id === recId) || recs[recs.length - 1];
- if (!cur) { goLobby(); return; }
+ if (!cur) {
+ Router.replaceHash('/');
+ goLobby({ skipHash: true });
+ return;
+ }
  const others = recs.filter(r => r.id !== cur.id);
  AppState.view = 'report';
  AppState.activeTestId = testId;
@@ -4826,14 +4800,21 @@
  else if (tier === 'probe') AppState.compareRecordId = '__avg__';
  else AppState.compareRecordId = others[others.length - 1].id;
  AppState.copiedFlag = false;
- if (!opts.skipHash) Router.setHash(`/report/${testId}/${cur.id}`);
+ if (!opts.skipHash) {
+ if (fromStage || opts.replace) Router.replaceHash(`/report/${testId}/${cur.id}`);
+ else Router.setHash(`/report/${testId}/${cur.id}`);
+ }
  render();
  window.scrollTo({ top: 0, behavior: 'smooth' });
  }
 
  function openSource(testId, opts = {}) {
  if (!TESTS[testId] || !TEST_SOURCES[testId]) return;
- AppState.sourceReturnView = AppState.view === 'report' ? 'report' : (AppState.view === 'stage' ? 'stage' : 'report');
+ if (opts.skipHash && AppState.activeTestId !== testId) {
+ AppState.sourceReturnView = 'lobby';
+ } else {
+ AppState.sourceReturnView = (AppState.view === 'report' && AppState.reportRecordId) ? 'report' : (AppState.view === 'stage' ? 'stage' : 'lobby');
+ }
  AppState.sourceTestId = testId;
  AppState.view = 'source';
  if (!opts.skipHash) Router.setHash(`/source/${testId}`);
@@ -4847,16 +4828,15 @@
  AppState.view = 'report';
  Router.setHash(`/report/${tid}/${AppState.reportRecordId}`);
  render();
- } else if (tid && AppState.stageData && AppState.activeTestId === tid) {
+ window.scrollTo({ top: 0, behavior: 'smooth' });
+ } else if (AppState.sourceReturnView === 'stage' && tid && AppState.stageData && AppState.activeTestId === tid) {
  AppState.view = 'stage';
  Router.setHash(`/test/${tid}`);
  render();
- } else if (tid) {
- startTest(tid);
+ window.scrollTo({ top: 0, behavior: 'smooth' });
  } else {
  goLobby();
  }
- window.scrollTo({ top: 0, behavior: 'smooth' });
  }
 
  function triggerTheaterBounce(el) {
@@ -7128,6 +7108,7 @@
  const opt = d.puzzle.options.find(o => o.id === d.selectedOpt);
  const rec = StorageManager.addRecord('wason', {
  itemIds: [d.puzzle.id],
+ poolCycled: Boolean(d.poolInfo && d.poolInfo.cycled),
  metrics: {
  puzzleId: d.puzzle.id,
  isHit, accuracy: isHit ? 100 : 0, falsificationRate, nonConform, totalTrials: total, avgRt,
@@ -7262,15 +7243,32 @@
  StageCleanup.setTimeout(() => flashSpan(i + 1), 180);
  }, 700);
  }
+ function updateSpanRecallDom() {
+ const d = AppState.stageData;
+ if (!d || d.phase !== 'recalling') return false;
+ const confirmBtn = document.getElementById('span-confirm-btn');
+ if (!confirmBtn) return false;
+ for (let i = 0; i < d.len; i++) {
+ const slot = document.getElementById(`span-slot-${i}`);
+ if (!slot) return false;
+ const hasVal = d.input[i] !== undefined;
+ slot.textContent = hasVal ? String(d.input[i]) : '';
+ slot.className = `digit-slot tnum ${hasVal ? 'filled' : (i === d.input.length ? 'active' : '')}`;
+ }
+ confirmBtn.disabled = d.input.length !== d.len;
+ return true;
+ }
  function spanTap(n) {
  const d = AppState.stageData;
  if (!d || d.phase !== 'recalling' || d.input.length >= d.len) return;
- d.input.push(n); render();
+ d.input.push(n);
+ if (!updateSpanRecallDom()) render();
  }
  function spanBack() {
  const d = AppState.stageData;
  if (!d || d.phase !== 'recalling' || !d.input.length) return;
- d.input.pop(); render();
+ d.input.pop();
+ if (!updateSpanRecallDom()) render();
  }
  function submitSpan() {
  const d = AppState.stageData;
@@ -7327,7 +7325,17 @@
  StageCleanup.setTimeout(nextBartRound, 850);
  } else {
  d.tempBank += 10;
+ const tempEl = document.getElementById('bart-temp-bank');
+ const gEl = document.getElementById('bart-balloon-g');
+ const bankBtn = document.getElementById('bart-bank-btn');
+ if (tempEl && gEl) {
+ const scale = 1 + Math.min(d.pumps, 14) * 0.085;
+ tempEl.textContent = String(d.tempBank);
+ gEl.style.transform = `scale(${scale.toFixed(3)})`;
+ if (bankBtn) bankBtn.disabled = false;
+ } else {
  render();
+ }
  }
  }
  function bartBank() {
@@ -7436,6 +7444,7 @@
  const brier = Number((d.answers.reduce((s, a) => s + Math.pow((a.conf / 100) - (a.correct ? 1 : 0), 2), 0) / d.answers.length).toFixed(3));
  const rec = StorageManager.addRecord('calibration', {
  itemIds: d.items.map(i => i.id),
+ poolCycled: Boolean(d.poolInfo && d.poolInfo.cycled),
  metrics: { accuracy: acc, avgConf, bias, brier },
  trials: d.answers
  });
@@ -7506,8 +7515,24 @@
  AppState.stageData.cueStartTs = performance.now();
  AppState.stageData.liveRt = 0;
  AppState.stageData.feedbackText = '';
- render();
+ if (!updatePvtDom()) render();
  }, delay);
+ }
+ function updatePvtDom() {
+ const d = AppState.stageData;
+ const box = document.getElementById('pvt-stage-box');
+ if (!d || !box) return false;
+ box.classList.toggle('cue-active', Boolean(d.cueActive));
+ if (d.cueActive) {
+ box.innerHTML = `<div id="pvt-live-rt" class="tnum" style="font-size:52px; font-weight:700; color:var(--sys-blue);">${d.liveRt} ms</div><div style="font-size:13px; color:var(--text-secondary); margin-top:8px;">立即点击或按空格键！</div>`;
+ } else {
+ box.innerHTML = `<svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="color:var(--text-tertiary); margin-bottom:10px;"><circle cx="18" cy="18" r="10" stroke="currentColor" stroke-width="1.3" stroke-dasharray="2.5 2.5"/><path d="M18 6V12M18 24V30M6 18H12M24 18H30" stroke="currentColor" stroke-width="1.3"/></svg><div style="font-size:13px; color:var(--text-tertiary);">${d.feedbackText || '保持专注，等待随机信号…'}</div>`;
+ }
+ const cEl = document.getElementById('pvt-count');
+ if (cEl) cEl.textContent = `已捕获信号：${d.trials.length} 次`;
+ const fEl = document.getElementById('pvt-false');
+ if (fEl) fEl.textContent = `抢跑：${d.falseStarts} 次`;
+ return true;
  }
  function handlePvtTap() {
  const d = AppState.stageData;
@@ -7515,7 +7540,7 @@
  if (!d.cueActive) {
  d.falseStarts += 1;
  d.feedbackText = '抢跑（信号尚未出现）';
- render();
+ if (!updatePvtDom()) render();
  return;
  }
  const rt = Math.max(80, Math.round(performance.now() - d.cueStartTs));
@@ -7523,7 +7548,7 @@
  d.trials.push({ index: d.trials.length + 1, elapsedSec, rt, lapse: rt > 500 });
  d.cueActive = false;
  d.feedbackText = `${rt} ms${rt > 500 ? ' · 微走神' : ''}`;
- render();
+ if (!updatePvtDom()) render();
  scheduleNextPvtCue();
  }
  function finishPvt() {
@@ -7575,6 +7600,7 @@
  const avgRt = Math.round(d.results.reduce((s, r) => s + r.rt, 0) / d.results.length);
  const rec = StorageManager.addRecord('crt', {
  itemIds: d.items.map(i => i.id),
+ poolCycled: Boolean(d.poolInfo && d.poolInfo.cycled),
  metrics: { overrideRate, trapRate, s2Count: s2, s1Count: s1, totalQ: d.results.length, avgRt },
  trials: d.results
  });
@@ -7679,6 +7705,7 @@
  payload = { metrics: { primary, code, pct, ranked } };
  }
  payload.itemIds = d.items.map(i => i.id);
+ payload.poolCycled = Boolean(d.poolInfo && d.poolInfo.cycled);
  const rec = StorageManager.addRecord(d.testId, payload);
  openReport(d.testId, rec.id);
  }
@@ -10350,14 +10377,15 @@
 
  const vals = recent.map(p => p.val);
  const minV = Math.min(...vals), maxV = Math.max(...vals);
- const span = Math.max(maxV - minV, 0.001);
+ const isFlat = (maxV === minV);
+ const span = isFlat ? 1 : (maxV - minV);
  const W = 190, H = 40, px = 8, py = 7;
  const pbVal = sp.lowerBetter ? minV : maxV;
 
  const pts = recent.map((p, i) => {
  const x = px + (i / (recent.length - 1)) * (W - px * 2);
- const norm = (p.val - minV) / span;
- const y = sp.lowerBetter ? (py + norm * (H - py * 2)) : (H - py - norm * (H - py * 2));
+ const norm = isFlat ? 0.5 : (p.val - minV) / span;
+ const y = isFlat ? (H / 2) : (sp.lowerBetter ? (py + norm * (H - py * 2)) : (H - py - norm * (H - py * 2)));
  return { ...p, x, y };
  });
  const linePath = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
@@ -10374,7 +10402,7 @@
  <svg class="sparkline-svg" viewBox="0 0 ${W} ${H}" aria-label="近期走势折线">
  <path d="${areaPath}" fill="var(--sys-blue-soft)" />
  <path d="${linePath}" fill="none" stroke="var(--sys-blue)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
- ${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.val === pbVal ? 3.8 : 2.6}" fill="${p.val === pbVal ? 'var(--sys-green)' : 'var(--bg-card)'}" stroke="${p.val === pbVal ? '#fff' : 'var(--sys-blue)'}" stroke-width="1.6"><title>#${p.run} ${sp.fmt(p.val)} (${p.slot}${p.tag ? '·' + p.tag : ''})</title></circle>`).join('')}
+ ${pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.val === pbVal ? 3.8 : 2.6}" fill="${p.val === pbVal ? 'var(--sys-green)' : 'var(--bg-card)'}" stroke="${p.val === pbVal ? '#fff' : 'var(--sys-blue)'}" stroke-width="1.6"><title>#${p.run} ${sp.fmt(p.val)} (${esc(p.slot)}${p.tag ? '·' + esc(p.tag) : ''})</title></circle>`).join('')}
  </svg>
  </div>
  `;
@@ -10407,10 +10435,12 @@
  </div>`;
  }).join('');
  if (!rows) return '';
+ const calOk = trials.filter(tr => tr.correct).length;
+ const calOver = trials.filter(tr => !tr.correct && tr.conf >= 80).length;
  return `
- <details class="bento-panel review-details" open>
+ <details class="bento-panel review-details">
  <summary>
- <div class="report-block-title"><span>逐题复盘与答案揭晓（${trials.length} 题）</span><span class="badge badge-indigo">Review</span></div>
+ <div class="report-block-title"><span>逐题复盘与答案揭晓</span><span class="badge badge-indigo tnum">答对 ${calOk} / ${trials.length}</span>${calOver ? `<span class="badge badge-red tnum">高把握答错 ${calOver}</span>` : ''}</div>
  <span class="badge badge-neutral review-toggle-hint"></span>
  </summary>
  <div class="review-list">${rows}</div>
@@ -10443,10 +10473,12 @@
  </div>`;
  }).join('');
  if (!rows) return '';
+ const crtS2 = trials.filter(tr => tr.type === 's2').length;
+ const crtS1 = trials.filter(tr => tr.type === 's1').length;
  return `
- <details class="bento-panel review-details" open>
+ <details class="bento-panel review-details">
  <summary>
- <div class="report-block-title"><span>逐题复盘与陷阱揭晓（${trials.length} 题）</span><span class="badge badge-indigo">Review</span></div>
+ <div class="report-block-title"><span>逐题复盘与陷阱揭晓</span><span class="badge badge-indigo tnum">理性 ${crtS2} / ${trials.length} · 陷阱 ${crtS1}</span></div>
  <span class="badge badge-neutral review-toggle-hint"></span>
  </summary>
  <div class="review-list">${rows}</div>
@@ -10476,13 +10508,45 @@
  </div>`;
  }).join('');
  if (!rows) return '';
+ const bbHit = trials.filter(tr => tr.biased).length;
  return `
- <details class="bento-panel review-details" open>
+ <details class="bento-panel review-details">
  <summary>
- <div class="report-block-title"><span>逐题复盘与隐藏考点揭晓（${trials.length} 题）</span><span class="badge badge-orange">Bias Reveal</span></div>
+ <div class="report-block-title"><span>逐题复盘与隐藏考点揭晓</span><span class="badge ${bbHit ? 'badge-orange' : 'badge-green'} tnum">中招 ${bbHit} / ${trials.length}</span></div>
  <span class="badge badge-neutral review-toggle-hint"></span>
  </summary>
  <div class="review-list">${rows}</div>
+ </details>`;
+ }
+
+ if (testId === 'wason') {
+ const m = (rec && rec.metrics) || {};
+ const rows = trials.map((tr, i) => `
+ <div class="review-item ${tr.conforms ? 'is-right' : 'is-wrong'}">
+ <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;">
+ <div class="review-q tnum">#${i + 1} · 序列 ${esc(tr.seqStr || '')}</div>
+ <div style="display:flex; gap:6px; flex-wrap:wrap;">
+ <span class="badge ${tr.conforms ? 'badge-green' : 'badge-red'}">${tr.conforms ? '符合规则' : '不符合规则'}</span>
+ <span class="badge ${tr.isFalsify ? 'badge-blue' : 'badge-neutral'}">${tr.isFalsify ? '证伪试探' : '证实试探'}</span>
+ </div>
+ </div>
+ </div>`).join('');
+ return `
+ <details class="bento-panel review-details">
+ <summary>
+ <div class="report-block-title"><span>逐组试探复盘与规则揭晓</span><span class="badge ${m.isHit ? 'badge-green' : 'badge-orange'} tnum">试探 ${trials.length} 组 · ${m.isHit ? '命中' : '未中'}</span></div>
+ <span class="badge badge-neutral review-toggle-hint"></span>
+ </summary>
+ <div class="review-list">
+ <div class="review-item ${m.isHit ? 'is-right' : 'is-wrong'}">
+ <div class="review-meta" style="flex-direction:column; align-items:flex-start; gap:4px;">
+ <span>本轮范例：<strong class="tnum" style="color:var(--text-primary);">${esc(m.sampleStr || '')}</strong></span>
+ <span>你的猜想：<strong style="color:var(--text-primary);">${esc(m.guessLabel || '未记录')}</strong>（${m.isHit ? '命中规则' : '未命中'}）</span>
+ <span>真实规则：<strong style="color:var(--sys-green);">${esc(m.ruleDesc || '')}</strong></span>
+ </div>
+ </div>
+ ${rows}
+ </div>
  </details>`;
  }
  return '';
@@ -14433,7 +14497,7 @@
  <div class="archive-test-row" onclick="openReport('${t.id}', '${rec.id}')">
  <div style="min-width:0;">
  <div style="font-size:13.5px; font-weight:600; margin-bottom:2px;">${t.title} <span class="tnum" style="font-size:11px; color:var(--text-tertiary); font-weight:500;">· ${runs}次</span></div>
- <div class="tnum" style="font-size:11.5px; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${fmtShort(rec.timestamp)}</div>
+ <div class="tnum" style="font-size:11.5px; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${fmtShort(rec.timestamp)} · ${esc(rec.timeSlot || getTimeSlotLabel(rec.timestamp))}${rec.contextTag ? ` · ${esc(rec.contextTag)}` : ''}</div>
  </div>
  <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
  ${getRecordBadge(t.id, rec)}
@@ -14490,7 +14554,7 @@
  <div class="line-icon-box" style="width:40px; height:40px; border-radius:11px;">${ICONS[t.id]}</div>
  <div style="min-width:0;">
  <div style="font-size:14.5px; font-weight:600; margin-bottom:3px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${t.title}</div>
- <div class="tnum" style="font-size:12px; color:var(--text-tertiary);">${fmtTime(r.timestamp)} · 第 ${r.runNumber} 次</div>
+ <div class="tnum" style="font-size:12px; color:var(--text-tertiary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${fmtShort(r.timestamp)} · ${esc(r.timeSlot || getTimeSlotLabel(r.timestamp))}${r.contextTag ? ` · ${esc(r.contextTag)}` : ''} · #${r.runNumber}</div>
  </div>
  </div>
  <div style="display:flex; align-items:center; gap:6px; flex-shrink:0;">
@@ -14562,7 +14626,7 @@
  const src = TEST_SOURCES[tid];
  if (!t || !src) return renderLobby();
 
- const backLabel = AppState.sourceReturnView === 'report' ? '返回报告' : '返回实验';
+ const backLabel = AppState.sourceReturnView === 'report' ? '返回报告' : (AppState.sourceReturnView === 'stage' ? '返回实验' : '返回首页');
  return `
  ${renderTopNav()}
  <main class="report-wrap${AppState._shouldAnimate ? ' animate-enter' : ''}">
@@ -14675,8 +14739,34 @@
  if (d.level > 14) { finishChimp(); return; }
  d.phase = 'between';
  d.lastMsg = `漂亮！通过 ${d.targetCount} 位瞬时快照，准备挑战 ${d.level} 位。`;
- }
  render();
+ } else {
+ const el = document.getElementById(`chimp-cell-${idx}`);
+ if (el) {
+ const blank = document.createElement('div');
+ blank.id = `chimp-cell-${idx}`;
+ blank.className = 'chimp-cell';
+ el.replaceWith(blank);
+ if (d.masked) {
+ d.cells.forEach((c2, j) => {
+ if (c2.num && !c2.cleared) {
+ const other = document.getElementById(`chimp-cell-${j}`);
+ if (other) {
+ other.className = 'chimp-cell masked';
+ other.textContent = '';
+ other.setAttribute('aria-label', '隐藏方块');
+ }
+ }
+ });
+ }
+ const tgtEl = document.getElementById('chimp-target');
+ if (tgtEl) tgtEl.textContent = `关卡 ${d.level} 位 · 目标 ${d.nextNum}`;
+ const hintEl = document.getElementById('chimp-hint');
+ if (hintEl) hintEl.textContent = d.masked ? '凭刚才的瞬时快照按顺序点完剩余方块' : '记好位置后点击数字 1，其余方块会立刻隐藏';
+ } else {
+ render();
+ }
+ }
  } else {
  cell.wrong = true;
  d.strikes++;
@@ -14728,12 +14818,38 @@
  openReport('schulte', rec.id);
  return;
  }
+ const cellEl = document.getElementById(`schulte-cell-${idx}`);
+ if (cellEl) {
+ cellEl.classList.add('done');
+ cellEl.classList.remove('flash-err');
+ const nextEl = document.getElementById('schulte-next');
+ if (nextEl) nextEl.textContent = `下一个：${d.nextNum} / 25`;
+ const fillEl = document.getElementById('stage-progress-fill');
+ if (fillEl) fillEl.style.width = `${Math.round(((d.nextNum - 1) / 25) * 100)}%`;
+ const cntEl = document.getElementById('stage-counter');
+ if (cntEl) cntEl.textContent = `${Math.min(d.nextNum, 25)} / 25`;
+ } else {
  render();
+ }
  } else if (val > d.nextNum) {
  d.mistakes++;
  d.errIdx = idx;
+ const errEl = document.getElementById(`schulte-cell-${idx}`);
+ const mEl = document.getElementById('schulte-mistakes');
+ if (errEl) {
+ errEl.classList.add('flash-err');
+ if (mEl) mEl.textContent = `误触 ${d.mistakes}`;
+ StageCleanup.setTimeout(() => {
+ if (AppState.stageData && AppState.stageData.errIdx === idx) {
+ AppState.stageData.errIdx = -1;
+ const el2 = document.getElementById(`schulte-cell-${idx}`);
+ if (el2) el2.classList.remove('flash-err');
+ }
+ }, 280);
+ } else {
  render();
  StageCleanup.setTimeout(() => { if (AppState.stageData && AppState.stageData.errIdx === idx) { AppState.stageData.errIdx = -1; render(); } }, 280);
+ }
  }
  }
 
@@ -14981,7 +15097,7 @@
  ...it,
  opts: QuestionPoolManager.shuffle(it.opts)
  }));
- AppState.stageData = { phase: 'intro', items, idx: 0, hits: [], selfRate: 40 };
+ AppState.stageData = { phase: 'intro', items, poolInfo: { cycled: drawn.cycled }, idx: 0, hits: [], selfRate: 40 };
  }
  function startBiasBlind() { AppState.stageData.phase = 'play'; render(); }
  function chooseBiasBlind(isBias, optIdx) {
@@ -15006,6 +15122,7 @@
  const hitNames = d.hits.filter(h => h.biased).map(h => h.name);
  const rec = StorageManager.addRecord('biasblind', {
  itemIds: d.items.map(i => i.id),
+ poolCycled: Boolean(d.poolInfo && d.poolInfo.cycled),
  metrics: { biasedCount, total: d.hits.length, actualBiasRate, selfRate: d.selfRate, blindGap, hitNames },
  trials: d.hits
  });
@@ -15019,12 +15136,12 @@
  return `<div style="text-align:center; padding:24px 8px;"><div class="badge badge-blue tnum" style="margin-bottom:14px;">失误 ${d.strikes} / 3 · 最高已过 ${d.maxLevel} 位</div><h2 style="font-size:21px; line-height:1.5; margin-bottom:20px;">${d.lastMsg}</h2><button class="btn btn-primary" onclick="startChimpRound()">进入下一轮 (${d.level} 位)</button></div>`;
  }
  const cells = d.cells.map((c, idx) => {
- if (!c.num || c.cleared) return `<div class="chimp-cell"></div>`;
- if (c.wrong) return `<div class="chimp-cell wrong tnum">${c.num}</div>`;
- if (d.masked) return `<button class="chimp-cell masked" onclick="hitChimpCell(${idx})" aria-label="隐藏方块"></button>`;
- return `<button class="chimp-cell active tnum" onclick="hitChimpCell(${idx})">${c.num}</button>`;
+ if (!c.num || c.cleared) return `<div id="chimp-cell-${idx}" class="chimp-cell"></div>`;
+ if (c.wrong) return `<div id="chimp-cell-${idx}" class="chimp-cell wrong tnum">${c.num}</div>`;
+ if (d.masked) return `<button id="chimp-cell-${idx}" class="chimp-cell masked" onclick="hitChimpCell(${idx})" aria-label="隐藏方块"></button>`;
+ return `<button id="chimp-cell-${idx}" class="chimp-cell active tnum" onclick="hitChimpCell(${idx})">${c.num}</button>`;
  }).join('');
- return `<div class="stage-status-row"><span class="badge badge-blue tnum">关卡 ${d.level} 位 · 目标 ${d.nextNum}</span><span class="badge badge-neutral tnum">失误 ${d.strikes} / 3</span></div><div class="chimp-grid" style="grid-template-columns:repeat(${d.gridCols}, 1fr);">${cells}</div><p style="text-align:center; font-size:13px; color:var(--text-tertiary); margin-top:18px;">${d.masked ? '凭刚才的瞬时快照按顺序点完剩余方块' : '记好位置后点击数字 1，其余方块会立刻隐藏'}</p>`;
+ return `<div class="stage-status-row"><span id="chimp-target" class="badge badge-blue tnum">关卡 ${d.level} 位 · 目标 ${d.nextNum}</span><span class="badge badge-neutral tnum">失误 ${d.strikes} / 3</span></div><div class="chimp-grid" style="grid-template-columns:repeat(${d.gridCols}, 1fr);">${cells}</div><p id="chimp-hint" style="text-align:center; font-size:13px; color:var(--text-tertiary); margin-top:18px;">${d.masked ? '凭刚才的瞬时快照按顺序点完剩余方块' : '记好位置后点击数字 1，其余方块会立刻隐藏'}</p>`;
  }
 
  function renderSchulteStage() {
@@ -15033,9 +15150,9 @@
  const cells = d.nums.map((n, idx) => {
  const done = n < d.nextNum;
  const err = d.errIdx === idx;
- return `<button class="schulte-cell tnum ${done ? 'done' : ''} ${err ? 'flash-err' : ''}" onclick="tapSchulteCell(${idx})">${n}</button>`;
+ return `<button id="schulte-cell-${idx}" class="schulte-cell tnum ${done ? 'done' : ''} ${err ? 'flash-err' : ''}" onclick="tapSchulteCell(${idx})">${n}</button>`;
  }).join('');
- return `<div class="stage-status-row"><span class="badge badge-green tnum">下一个：${d.nextNum} / 25</span><span class="badge badge-neutral tnum">误触 ${d.mistakes}</span></div><div class="schulte-grid">${cells}</div>`;
+ return `<div class="stage-status-row"><span id="schulte-next" class="badge badge-green tnum">下一个：${d.nextNum} / 25</span><span id="schulte-mistakes" class="badge badge-neutral tnum">误触 ${d.mistakes}</span></div><div class="schulte-grid">${cells}</div>`;
  }
 
  function renderTimePercStage() {
@@ -15154,7 +15271,7 @@
  <div class="stage-title-sm">${t.title}</div>
  <div class="progress-track"><div id="stage-progress-fill" class="progress-fill" style="width:${pct}%;"></div></div>
  </div>
- <div class="tnum" style="justify-self:end; font-size:12px; font-weight:600; color:var(--text-secondary);">${counter}</div>
+ <div id="stage-counter" class="tnum" style="justify-self:end; font-size:12px; font-weight:600; color:var(--text-secondary);">${counter}</div>
  </div>
  </header>
  <main class="stage-main"><div class="card stage-card ${d.phase === 'intro' ? 'stage-card-wide' : ''}${AppState._shouldAnimate ? ' animate-enter' : ''}">${body}</div></main>
@@ -15248,7 +15365,7 @@
  <div class="tnum" style="font-size:14px; color:var(--text-secondary);">目标 <strong>${d.lastRes.targetStr}</strong> | 输入 <strong>${d.lastRes.inputStr}</strong></div>
  </div>
  `;
- const slots = Array.from({ length: d.len }).map((_, i) => `<div class="digit-slot tnum ${d.input[i] !== undefined ? 'filled' : (i === d.input.length ? 'active' : '')}">${d.input[i] !== undefined ? d.input[i] : ''}</div>`).join('');
+ const slots = Array.from({ length: d.len }).map((_, i) => `<div id="span-slot-${i}" class="digit-slot tnum ${d.input[i] !== undefined ? 'filled' : (i === d.input.length ? 'active' : '')}">${d.input[i] !== undefined ? d.input[i] : ''}</div>`).join('');
  return `
  <div style="text-align:center; font-size:13px; color:var(--text-secondary); margin-bottom:14px;">请按顺序输入 ${d.len} 位数字</div>
  <div class="digit-slots">${slots}</div>
@@ -15256,7 +15373,7 @@
  ${[1,2,3,4,5,6,7,8,9].map(n => `<button class="ios-key tnum" onclick="spanTap(${n})">${n}</button>`).join('')}
  <button class="ios-key action" onclick="spanBack()">退格</button>
  <button class="ios-key tnum" onclick="spanTap(0)">0</button>
- <button class="ios-key confirm" ${d.input.length === d.len ? '' : 'disabled'} onclick="submitSpan()">确认</button>
+ <button id="span-confirm-btn" class="ios-key confirm" ${d.input.length === d.len ? '' : 'disabled'} onclick="submitSpan()">确认</button>
  </div>
  `;
  }
@@ -15272,7 +15389,7 @@
  const scale = 1 + Math.min(d.pumps, 14) * 0.085;
  return `
  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
- <div class="pill-stat tnum">本轮暂存 <strong style="color:var(--sys-blue);">${d.tempBank}</strong> 分</div>
+ <div class="pill-stat tnum">本轮暂存 <strong id="bart-temp-bank" style="color:var(--sys-blue);">${d.tempBank}</strong> 分</div>
  <div class="pill-stat tnum">累计落袋 <strong style="color:var(--sys-green);">${d.totalBank}</strong> 分</div>
  </div>
  <div style="height:220px; display:flex; align-items:center; justify-content:center; position:relative;">
@@ -15285,7 +15402,7 @@
  </div>
  ` : `
  <svg width="160" height="190" viewBox="0 0 160 190" fill="none" style="color:var(--text-primary); overflow:visible;">
- <g style="transform-origin: 80px 95px; transform: scale(${scale.toFixed(3)}); transition: transform 0.2s var(--ease-apple);">
+ <g id="bart-balloon-g" style="transform-origin: 80px 95px; transform: scale(${scale.toFixed(3)}); transition: transform 0.2s var(--ease-apple);">
  <ellipse cx="80" cy="82" rx="34" ry="40" stroke="currentColor" stroke-width="1.8" fill="var(--bg-secondary)"/>
  <path d="M66 62C69 55 75 52 81 52" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.6" stroke-linecap="round"/>
  <polygon points="75,123 85,123 80,129" stroke="currentColor" stroke-width="1.5" fill="var(--bg-card)"/>
@@ -15296,7 +15413,7 @@
  </div>
  <div style="display:flex; gap:12px; margin-top:12px;">
  <button class="btn btn-primary" style="flex:1;" ${d.popped ? 'disabled' : ''} onclick="bartPump()">充气 (+10 分)</button>
- <button class="btn btn-secondary" style="flex:1;" ${d.popped || d.pumps === 0 ? 'disabled' : ''} onclick="bartBank()">落袋为安</button>
+ <button id="bart-bank-btn" class="btn btn-secondary" style="flex:1;" ${d.popped || d.pumps === 0 ? 'disabled' : ''} onclick="bartBank()">落袋为安</button>
  </div>
  `;
  }
@@ -15349,7 +15466,7 @@
  'startPvtRun()'
  );
  return `
- <div class="pvt-stage ${d.cueActive ? 'cue-active' : ''}" onmousedown="handlePvtTap()" ontouchstart="event.preventDefault();handlePvtTap();">
+ <div id="pvt-stage-box" class="pvt-stage ${d.cueActive ? 'cue-active' : ''}" onmousedown="handlePvtTap()" ontouchstart="event.preventDefault();handlePvtTap();">
  ${d.cueActive ? `
  <div id="pvt-live-rt" class="tnum" style="font-size:52px; font-weight:700; color:var(--sys-blue);">${d.liveRt} ms</div>
  <div style="font-size:13px; color:var(--text-secondary); margin-top:8px;">立即点击或按空格键！</div>
@@ -15359,8 +15476,8 @@
  `}
  </div>
  <div style="display:flex; justify-content:space-between; font-size:12px; color:var(--text-tertiary); margin-top:14px;">
- <span class="tnum">已捕获信号：${d.trials.length} 次</span>
- <span class="tnum">抢跑：${d.falseStarts} 次</span>
+ <span id="pvt-count" class="tnum">已捕获信号：${d.trials.length} 次</span>
+ <span id="pvt-false" class="tnum">抢跑：${d.falseStarts} 次</span>
  </div>
  `;
  }
@@ -15416,6 +15533,7 @@
  <h2 class="heading-tight" style="font-size:24px; font-weight:700;">${t.title}</h2>
  <div style="display:flex; align-items:center; gap:8px;">
  ${renderSourceBtn('mbti')}
+ <button class="btn btn-secondary btn-sm" type="button" onclick="copyTestShareLink('mbti')">复制链接</button>
  <button class="btn btn-primary" onclick="startQuestionnaireRun()">开始 ${d.items.length} 题探知</button>
  </div>
  </div>
@@ -15502,12 +15620,11 @@
  <main class="report-wrap${AppState._shouldAnimate ? ' animate-enter' : ''}">
  <div class="report-header">
  <div>
- <div class="tnum" style="font-size:12px; font-weight:600; color:var(--text-tertiary); margin-bottom:4px;">${t.code} · 观测报告 · ${fmtTime(cur.timestamp)}</div>
+ <div class="tnum" style="font-size:12px; font-weight:600; color:var(--text-tertiary); margin-bottom:4px;">${t.code} · 观测报告 · ${fmtTime(cur.timestamp)}${tier === 'personality' ? ` · ${esc(cur.timeSlot || getTimeSlotLabel(cur.timestamp))}` : ''}</div>
  <h1 class="heading-tight" style="font-size:25px; font-weight:700;">${t.title}</h1>
  </div>
  <div style="display:flex; flex-wrap:wrap; gap:8px;">
  ${renderSourceBtn(t.id)}
- <button class="btn btn-secondary btn-sm" type="button" onclick="copyTestShareLink('${t.id}')">复制链接</button>
  <button class="btn btn-secondary btn-sm" type="button" onclick="openExportModal('single', '${t.id}', '${cur.id}', 'prompt')">导出复盘</button>
  <button class="btn btn-secondary btn-sm" type="button" onclick="handleSharePlaceholder()">分享结果</button>
  <button class="btn btn-secondary btn-sm" onclick="goLobby()">返回首页</button>
@@ -15515,11 +15632,11 @@
  </div>
  </div>
 
- <div class="context-tag-bar">
- <span class="ctx-slot-pill tnum">${cur.timeSlot || getTimeSlotLabel(cur.timestamp)}记录</span>
+ ${(tier === 'probe' || tier === 'checkup') ? `<div class="context-tag-bar">
+ <span class="ctx-slot-pill tnum">${esc(cur.timeSlot || getTimeSlotLabel(cur.timestamp))}记录</span>
  <span style="font-size:11.5px; color:var(--text-tertiary);">可选标记当时状态：</span>
  ${CONTEXT_TAGS.map(tg => `<button type="button" class="ctx-tag-btn ${cur.contextTag === tg ? 'active' : ''}" onclick="toggleRecordContextTag('${t.id}', '${cur.id}', '${tg}')">${tg}</button>`).join('')}
- </div>
+ </div>` : ''}
 
  ${renderReportTheaterCard(t.id, cur, cmp, cmpSelect)}
 
@@ -15597,6 +15714,8 @@
  if (e.key === 'Escape') {
  if (typeof closeShareCardModal === 'function') closeShareCardModal();
  if (typeof closeExportModal === 'function') closeExportModal();
+ const cm = document.getElementById('confirm-modal');
+ if (cm && cm.classList.contains('open')) { cm.classList.remove('open'); AppState.pendingModalFn = null; }
  }
  });
  }
