@@ -3882,6 +3882,134 @@
  .couple-invite-row .btn { flex: 1 1 auto; justify-content: center; }
  }
 
+ /* ==========================================================================
+ 13. 好友战书 PK 对比视图 & 可选云端账号弹窗（CloudAuth）
+ ========================================================================== */
+ .pk-hero-card {
+ padding: 22px 20px;
+ border-radius: var(--radius-lg);
+ background: linear-gradient(135deg, rgba(255, 149, 0, 0.12) 0%, rgba(0, 122, 255, 0.10) 100%), var(--bg-card);
+ border: 1px solid rgba(255, 149, 0, 0.28);
+ box-shadow: var(--shadow-card);
+ }
+ [data-theme="dark"] .pk-hero-card {
+ background: linear-gradient(135deg, rgba(255, 159, 10, 0.14) 0%, rgba(10, 132, 255, 0.14) 100%), rgba(23, 25, 30, 0.90);
+ border-color: rgba(255, 159, 10, 0.28);
+ }
+ .pk-vs-ring {
+ width: 92px;
+ height: 92px;
+ border-radius: 999px;
+ background: radial-gradient(circle at 30% 25%, rgba(255,255,255,0.95), rgba(255, 232, 198, 0.88));
+ border: 3px solid rgba(255, 149, 0, 0.55);
+ box-shadow: 0 10px 24px rgba(255, 149, 0, 0.18);
+ display: flex;
+ flex-direction: column;
+ align-items: center;
+ justify-content: center;
+ }
+ [data-theme="dark"] .pk-vs-ring {
+ background: radial-gradient(circle at 30% 25%, rgba(52, 38, 22, 0.95), rgba(22, 28, 42, 0.95));
+ border-color: rgba(255, 180, 76, 0.55);
+ }
+ .pk-vs-text { font-size: 24px; font-weight: 900; color: #D97706; letter-spacing: -0.03em; line-height: 1; }
+ [data-theme="dark"] .pk-vs-text { color: #FCD34D; }
+ .pk-score-box {
+ margin: 14px auto 16px;
+ padding: 14px 16px;
+ border-radius: 14px;
+ background: rgba(255, 149, 0, 0.10);
+ border: 1px dashed rgba(217, 119, 6, 0.42);
+ max-width: 340px;
+ }
+ .pk-table-row {
+ display: grid;
+ grid-template-columns: 1fr auto 1fr;
+ align-items: center;
+ gap: 10px;
+ padding: 11px 14px;
+ border-radius: 12px;
+ background: var(--bg-secondary);
+ border: 1px solid var(--border-hairline);
+ }
+ .pk-table-val { font-size: 16px; font-weight: 800; color: var(--text-primary); }
+ .pk-table-val.win { color: #15803D; }
+ [data-theme="dark"] .pk-table-val.win { color: #4ADE80; }
+ .pk-table-mid { font-size: 12px; font-weight: 600; color: var(--text-tertiary); text-align: center; }
+
+ .nav-auth-btn {
+ display: inline-flex;
+ align-items: center;
+ gap: 5px;
+ height: 32px;
+ padding: 0 11px;
+ border-radius: 999px;
+ border: 1px solid var(--border-hairline);
+ background: var(--bg-card);
+ color: var(--text-primary);
+ font-family: inherit;
+ font-size: 12px;
+ font-weight: 600;
+ cursor: pointer;
+ white-space: nowrap;
+ flex-shrink: 0;
+ transition: all 0.18s var(--ease-apple);
+ }
+ .nav-auth-btn:hover { border-color: var(--border-strong); background: var(--bg-secondary); }
+ .auth-dot { width: 7px; height: 7px; border-radius: 999px; background: #22C55E; display: inline-block; flex-shrink: 0; }
+
+ .cloud-sync-bar {
+ display: flex;
+ flex-wrap: wrap;
+ align-items: center;
+ justify-content: space-between;
+ gap: 10px;
+ padding: 12px 16px;
+ border-radius: 14px;
+ background: var(--bg-card);
+ border: 1px solid var(--border-hairline);
+ margin-bottom: 18px;
+ font-size: 12.5px;
+ color: var(--text-secondary);
+ }
+ .auth-field { display: flex; flex-direction: column; gap: 5px; margin-bottom: 11px; }
+ .auth-field label { font-size: 12px; font-weight: 600; color: var(--text-secondary); }
+ .auth-input {
+ height: 40px;
+ padding: 0 12px;
+ border-radius: 11px;
+ border: 1px solid var(--border-strong);
+ background: var(--bg-card);
+ color: var(--text-primary);
+ font-family: inherit;
+ font-size: 14px;
+ outline: none;
+ width: 100%;
+ transition: border-color 0.18s ease, box-shadow 0.18s ease;
+ }
+ .auth-input:focus { border-color: var(--sys-blue); box-shadow: 0 0 0 3px rgba(0, 122, 255, 0.14); }
+ .auth-otp-row { display: flex; gap: 8px; align-items: center; }
+ .auth-notice {
+ padding: 10px 12px;
+ border-radius: 11px;
+ font-size: 12.5px;
+ line-height: 1.55;
+ margin-bottom: 12px;
+ background: var(--bg-secondary);
+ border: 1px solid var(--border-hairline);
+ color: var(--text-secondary);
+ }
+ .auth-notice.warn { background: rgba(255, 149, 0, 0.10); border-color: rgba(255, 149, 0, 0.28); color: var(--text-primary); }
+ .auth-notice.ok { background: rgba(52, 199, 89, 0.10); border-color: rgba(52, 199, 89, 0.28); color: var(--text-primary); }
+ .auth-notice.err { background: rgba(255, 59, 48, 0.10); border-color: rgba(255, 59, 48, 0.28); color: var(--sys-red); }
+ @media (max-width: 640px) {
+ .pk-vs-ring { width: 74px; height: 74px; }
+ .pk-vs-text { font-size: 20px; }
+ .nav-auth-btn { padding: 0 9px; font-size: 11.5px; height: 30px; }
+ .nav-actions { gap: 6px; }
+ .pill-stat { padding: 5px 9px; font-size: 11.5px; }
+ }
+
  </style>
 </head>
 <body>
@@ -3966,6 +4094,22 @@
  <button class="btn btn-secondary" type="button" onclick="downloadExportMarkdown()">下载 .md 文件</button>
  </div>
  <div id="export-status-hint" class="share-status-hint">可直接粘贴给 Gemini / ChatGPT / Claude 或存进本地笔记库</div>
+ </div>
+ </div>
+
+ <!-- 可选云端账号与同步弹窗（Cloudflare Pages Functions + D1） -->
+ <div id="auth-modal" class="export-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" onclick="if(event.target===this) closeAuthModal()">
+ <div class="export-modal-sheet animate-enter" style="max-width:440px;" onclick="event.stopPropagation()">
+ <div class="share-modal-head">
+ <div>
+ <h3 id="auth-modal-title" style="font-size:16px; font-weight:700; letter-spacing:-0.02em;">账号登录与跨设备同步</h3>
+ <div style="font-size:12px; color:var(--text-tertiary); margin-top:2px;">完全可选 · 不登录也能免费畅玩全部 20 项实验</div>
+ </div>
+ <button class="icon-btn" type="button" onclick="closeAuthModal()" aria-label="关闭登录弹窗" style="width:30px; height:30px;">
+ <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+ </button>
+ </div>
+ <div id="auth-modal-body"></div>
  </div>
  </div>
 
@@ -4408,6 +4552,7 @@
  if (typeof QuestionPoolManager !== 'undefined' && Array.isArray(payload.itemIds) && payload.itemIds.length) {
  QuestionPoolManager.commit(testId, payload.itemIds, Boolean(payload.poolCycled));
  }
+ if (typeof CloudAuth !== 'undefined') CloudAuth.scheduleAutoSync();
  return rec;
  },
  getAllRecent(limit = 8) {
@@ -4440,6 +4585,7 @@
  if (typeof QuestionPoolManager !== 'undefined' && typeof QuestionPoolManager.rebuildFromRecords === 'function') {
  QuestionPoolManager.rebuildFromRecords(testId, next);
  }
+ if (typeof CloudAuth !== 'undefined') CloudAuth.scheduleAutoSync();
  return next;
  },
  clearTest(testId) {
@@ -4512,6 +4658,7 @@
  }
  }
  const total = Object.keys(cur).reduce((s, k) => s + (Array.isArray(cur[k]) ? cur[k].length : 0), 0);
+ if (typeof CloudAuth !== 'undefined') CloudAuth.scheduleAutoSync();
  return { added, skipped, total };
  },
  clearAll() {
@@ -4788,6 +4935,8 @@
  expPreviewIds: {},
  coupleViewData: null,
  couplePendingInvite: null,
+ duoViewData: null,
+ duoPendingInvite: null,
  _lastRenderSig: '',
  _shouldAnimate: true
  };
@@ -4838,7 +4987,7 @@
  if (parts[0] === 'test' && parts[1] && TESTS[parts[1]]) { startTest(parts[1], { skipHash: true }); return; }
  if (parts[0] === 'report' && parts[1] && TESTS[parts[1]]) { openReport(parts[1], parts[2] || null, { skipHash: true }); return; }
  if (parts[0] === 'source' && parts[1] && TESTS[parts[1]]) { openSource(parts[1], { skipHash: true }); return; }
- if (parts[0] === 'couple' && parts[1] === 'lovemap' && parts[2]) { openCoupleView(parts[2], parts[3] || null, { skipHash: true }); return; }
+ if ((parts[0] === 'couple' || parts[0] === 'pk') && parts[1] && typeof DUO_CONFIGS !== 'undefined' && DUO_CONFIGS[parts[1]] && parts[2]) { openDuoView(parts[1], parts[2], parts[3] || null, { skipHash: true }); return; }
  goLobby({ skipHash: true });
  },
  bind() {
@@ -5072,6 +5221,18 @@
  Router.replaceHash('/');
  goLobby({ skipHash: true });
  return;
+ }
+ if (fromStage && typeof DUO_CONFIGS !== 'undefined' && DUO_CONFIGS[testId]) {
+ const inv = getPendingDuoInvite();
+ if (inv && inv.testId === testId && inv.codeA) {
+ const myNick = getSavedCoupleNick() || '我';
+ const codeB = encodeDuoCode(testId, cur.metrics, myNick);
+ setPendingDuoInvite(null);
+ if (codeB) {
+ openDuoView(testId, inv.codeA, codeB, { replaceHash: true });
+ return;
+ }
+ }
  }
  const others = recs.filter(r => r.id !== cur.id);
  AppState.view = 'report';
@@ -8322,11 +8483,12 @@
  }
 
  // ==========================================================================
- // 6.9 免服务器「情侣双人恋爱合盘」引擎（URL 参数编码 + 微信分享直开）
+ // 6.9 统一免服务器「10 项双人合盘 / 好友 PK」引擎（URL 参数编码 + 微信直开）
  // ==========================================================================
  const COUPLE_DIMS = ['ROM', 'PRG', 'WRD', 'ACT', 'PUR', 'BND'];
  const COUPLE_NICK_KEY = 'self_lab_couple_nick_v1';
  const COUPLE_INVITE_SKEY = 'self_lab_couple_invite_v1';
+ const DUO_INVITE_SKEY = 'self_lab_duo_invite_v1';
 
  function sanitizeCoupleNick(raw) {
  if (typeof raw !== 'string') return '';
@@ -8343,174 +8505,433 @@
  } catch (e) {}
  return clean;
  }
- function getPendingCoupleInvite() {
- if (AppState.couplePendingInvite) return AppState.couplePendingInvite;
+
+ const DUO_CONFIGS = {
+ lovemap: {
+ mode: 'couple', prefix: 'couple', label: '双人恋爱合盘', cta: '💌 邀 TA 合盘',
+ fields: 6, maxVals: [100, 100, 100, 100, 100, 100],
+ extract: (m) => COUPLE_DIMS.map(k => Math.round(Number(m && m.pct && m.pct[k] !== undefined ? m.pct[k] : 50))),
+ hydrate: (vals) => { const pct = {}; COUPLE_DIMS.forEach((k, i) => pct[k] = vals[i]); const lm = analyzeLoveMap({ pct }); return { pct, lm, visualId: lm.arch.id, badgeLabel: lm.arch.name.split(' · ')[0], subLabel: lm.loveLanguageLabel }; }
+ },
+ attachment: {
+ mode: 'couple', prefix: 'couple', label: '依恋配对合盘', cta: '💌 邀 TA 合盘',
+ fields: 2, maxVals: [100, 100],
+ extract: (m) => [Math.round(Number(m && m.anx !== undefined ? m.anx : 50)), Math.round(Number(m && m.avo !== undefined ? m.avo : 50))],
+ hydrate: (vals) => {
+ const anx = vals[0], avo = vals[1];
+ const style = anx < 50 && avo < 50 ? '安全型' : (anx >= 50 && avo < 50 ? '焦虑型' : (anx < 50 && avo >= 50 ? '回避型' : '恐惧型'));
+ return { anx, avo, style, visualId: style, badgeLabel: style, subLabel: `焦虑 ${anx} · 回避 ${avo}` };
+ }
+ },
+ mbti: {
+ mode: 'couple', prefix: 'couple', label: 'MBTI 双人合盘', cta: '💌 邀 TA 合盘',
+ fields: 4, maxVals: [100, 100, 100, 100],
+ extract: (m) => ['EI', 'SN', 'TF', 'JP'].map(k => Math.round(Number(m && m.pct && m.pct[k] !== undefined ? m.pct[k] : 50))),
+ hydrate: (vals) => {
+ const pct = { EI: vals[0], SN: vals[1], TF: vals[2], JP: vals[3] };
+ const code = (pct.EI >= 50 ? 'E' : 'I') + (pct.SN >= 50 ? 'N' : 'S') + (pct.TF >= 50 ? 'T' : 'F') + (pct.JP >= 50 ? 'J' : 'P');
+ const prof = MBTI_PROFILES[code] || MBTI_PROFILES.INTJ;
+ return { pct, typeCode: code, prof, visualId: code, badgeLabel: `${code} · ${prof.name}`, subLabel: prof.stack.join('→') };
+ }
+ },
+ sbti: {
+ mode: 'couple', prefix: 'couple', label: 'SBTI 闺蜜/情侣合盘', cta: '💌 邀 TA 合盘',
+ fields: 5, maxVals: [100, 100, 100, 100, 100],
+ extract: (m) => ['S', 'R', 'D', 'T', 'C'].map(k => Math.round(Number(m && m.pct && m.pct[k] !== undefined ? m.pct[k] : 50))),
+ hydrate: (vals) => {
+ const pct = { S: vals[0], R: vals[1], D: vals[2], T: vals[3], C: vals[4] };
+ const top3 = calcSbtiTop3(pct);
+ return { pct, arch: top3[0].arch, visualId: top3[0].arch.id, badgeLabel: top3[0].arch.name, subLabel: top3[0].arch.tag };
+ }
+ },
+ bigfive: {
+ mode: 'couple', prefix: 'couple', label: '大五相处合盘', cta: '💌 邀 TA 合盘',
+ fields: 5, maxVals: [100, 100, 100, 100, 100],
+ extract: (m) => ['O', 'C', 'E', 'A', 'N'].map(k => Math.round(Number(m && m.pct && m.pct[k] !== undefined ? m.pct[k] : 50))),
+ hydrate: (vals) => {
+ const pct = { O: vals[0], C: vals[1], E: vals[2], A: vals[3], N: vals[4] };
+ const bf = analyzeBigFive(pct);
+ return { pct, bf, visualId: bf.visualId, badgeLabel: bf.shortLabel, subLabel: bf.badgeText };
+ }
+ },
+ schulte: {
+ mode: 'pk', prefix: 'pk', label: '舒尔特手速 PK', cta: '⚔️ 下战书 PK',
+ fields: 3, maxVals: [60000, 999, 99999],
+ extract: (m) => [Math.round(Number(m.totalSec || 0) * 100), Math.round(Number(m.mistakes || 0)), Math.round(Number(m.perCellMs || 0))],
+ hydrate: (vals) => {
+ const totalSec = +(vals[0] / 100).toFixed(2), mistakes = vals[1], perCellMs = vals[2];
+ const vid = totalSec < 22 ? 'laser' : (totalSec < 34 ? 'radar' : (totalSec < 48 ? 'lantern' : 'compass'));
+ return { totalSec, mistakes, perCellMs, visualId: vid, primaryText: `${totalSec}s`, summaryText: `${totalSec}s · ${mistakes} 误触` };
+ }
+ },
+ chimp: {
+ mode: 'pk', prefix: 'pk', label: '黑猩猩记忆 PK', cta: '⚔️ 下战书 PK',
+ fields: 2, maxVals: [30, 3],
+ extract: (m) => [Math.round(Number(m.maxLevel || 0)), Math.round(Number(m.strikes || 0))],
+ hydrate: (vals) => {
+ const maxLevel = vals[0], strikes = vals[1];
+ const vid = maxLevel >= 8 ? 'alpha' : (maxLevel >= 6 ? 'hawk' : (maxLevel >= 5 ? 'fox' : 'cub'));
+ return { maxLevel, strikes, visualId: vid, primaryText: `${maxLevel} 位`, summaryText: `最高 ${maxLevel} 位 · 失误 ${strikes}/3` };
+ }
+ },
+ span: {
+ mode: 'pk', prefix: 'pk', label: '数字广度 PK', cta: '⚔️ 下战书 PK',
+ fields: 3, maxVals: [20, 100, 9999],
+ extract: (m) => [Math.round(Number(m.maxSpan || 0)), Math.round(Number(m.accuracy || 0)), Math.round(Number(m.avgPerCharRt || 0))],
+ hydrate: (vals) => {
+ const maxSpan = vals[0], accuracy = vals[1], avgPerCharRt = vals[2];
+ const vid = maxSpan >= 9 ? 'quantum' : (maxSpan >= 7 ? 'ssd' : (maxSpan >= 5 ? 'cassette' : 'sticky'));
+ return { maxSpan, accuracy, avgPerCharRt, visualId: vid, primaryText: `${maxSpan} 位`, summaryText: `${maxSpan} 位 · 正确率 ${accuracy}%` };
+ }
+ },
+ bart: {
+ mode: 'pk', prefix: 'pk', label: '气球胆量 PK', cta: '⚔️ 下战书 PK',
+ fields: 3, maxVals: [9999, 250, 100],
+ extract: (m) => [Math.round(Number(m.totalBank || 0)), Math.round(Number(m.adjAvgPumps || 0) * 10), Math.round(Number(m.popRate || 0))],
+ hydrate: (vals) => {
+ const totalBank = vals[0], adjAvgPumps = +(vals[1] / 10).toFixed(1), popRate = vals[2];
+ const vid = popRate > 30 ? 'rocket' : (adjAvgPumps >= 7 ? 'ace' : (adjAvgPumps >= 4.5 ? 'airship' : 'kite'));
+ return { totalBank, adjAvgPumps, popRate, visualId: vid, primaryText: `${totalBank} 分`, summaryText: `总分 ${totalBank} · 爆裂 ${popRate}%` };
+ }
+ },
+ pvt: {
+ mode: 'pk', prefix: 'pk', label: '反应警觉 PK', cta: '⚔️ 下战书 PK',
+ fields: 4, maxVals: [5000, 5000, 99, 99],
+ extract: (m) => [Math.round(Number(m.meanRt || 0)), Math.round(Number(m.fastestRt || 0)), Math.round(Number(m.lapses || 0)), Math.round(Number(m.falseStarts || 0))],
+ hydrate: (vals) => {
+ const meanRt = vals[0], fastestRt = vals[1], lapses = vals[2], falseStarts = vals[3];
+ const vid = falseStarts >= 2 ? 'lightning' : (lapses === 0 && meanRt > 0 && meanRt < 310 ? 'lighthouse' : (lapses >= 2 ? 'fog' : 'buoy'));
+ return { meanRt, fastestRt, lapses, falseStarts, visualId: vid, primaryText: `${meanRt}ms`, summaryText: `均时 ${meanRt}ms · 走神 ${lapses} 次` };
+ }
+ }
+ };
+
+ function encodeDuoCode(testId, metrics, nick = '') {
+ const cfg = DUO_CONFIGS[testId];
+ if (!cfg || !metrics) return '';
+ const vals = cfg.extract(metrics).map((v, i) => Math.max(0, Math.min(cfg.maxVals[i], Number.isFinite(v) ? v : 0)));
+ const cleanNick = sanitizeCoupleNick(nick);
+ return vals.join('-') + (cleanNick ? '~' + encodeURIComponent(cleanNick) : '');
+ }
+
+ function decodeDuoCode(testId, rawStr) {
+ const cfg = DUO_CONFIGS[testId];
+ if (!cfg || typeof rawStr !== 'string' || !rawStr.trim()) return null;
+ const str = rawStr.trim();
+ const tIdx = str.indexOf('~');
+ const numPart = tIdx >= 0 ? str.slice(0, tIdx) : str;
+ const nickPart = tIdx >= 0 ? str.slice(tIdx + 1) : '';
+ const re = new RegExp('^\\d+(-\\d+){' + (cfg.fields - 1) + '}$');
+ if (!re.test(numPart)) return null;
+ const vals = numPart.split('-').map((n, i) => Math.max(0, Math.min(cfg.maxVals[i], parseInt(n, 10))));
+ let nick = '';
+ if (nickPart) {
+ try { nick = sanitizeCoupleNick(decodeURIComponent(nickPart)); } catch (e) { nick = sanitizeCoupleNick(nickPart); }
+ }
+ const h = cfg.hydrate(vals);
+ return { ...h, testId, rawCode: vals.join('-') + (nick ? '~' + encodeURIComponent(nick) : ''), name: nick, vals };
+ }
+
+ function buildDuoUrl(testId, codeA, codeB = '') {
+ const cfg = DUO_CONFIGS[testId];
+ const base = window.location.href.split('#')[0];
+ const prefix = cfg ? cfg.prefix : 'couple';
+ return codeB ? `${base}#/${prefix}/${testId}/${codeA}/${codeB}` : `${base}#/${prefix}/${testId}/${codeA}`;
+ }
+
+ // Legacy aliases for lovemap backward compatibility
+ function encodeCoupleCode(pct, nick = '') { return encodeDuoCode('lovemap', { pct }, nick); }
+ function decodeCoupleCode(rawStr) {
+ const d = decodeDuoCode('lovemap', rawStr);
+ return d ? { ...d, arch: d.lm.arch } : null;
+ }
+ function buildCoupleUrl(codeA, codeB = '') { return buildDuoUrl('lovemap', codeA, codeB); }
+
+ function getPendingDuoInvite() {
+ if (AppState.duoPendingInvite) return AppState.duoPendingInvite;
  try {
- const raw = sessionStorage.getItem(COUPLE_INVITE_SKEY);
+ const raw = sessionStorage.getItem(DUO_INVITE_SKEY) || sessionStorage.getItem(COUPLE_INVITE_SKEY);
  if (!raw) return null;
  const obj = JSON.parse(raw);
- if (obj && obj.codeA) {
- const pA = decodeCoupleCode(obj.codeA);
+ const tid = obj.testId || 'lovemap';
+ if (obj && obj.codeA && DUO_CONFIGS[tid]) {
+ const pA = decodeDuoCode(tid, obj.codeA);
  if (pA) {
- AppState.couplePendingInvite = { codeA: obj.codeA, partnerA: pA };
- return AppState.couplePendingInvite;
+ AppState.duoPendingInvite = { testId: tid, codeA: pA.rawCode, partnerA: pA };
+ AppState.couplePendingInvite = AppState.duoPendingInvite;
+ return AppState.duoPendingInvite;
  }
  }
  } catch (e) {}
  return null;
  }
- function setPendingCoupleInvite(codeA, partnerA) {
- if (!codeA || !partnerA) {
+ function setPendingDuoInvite(obj) {
+ if (!obj || !obj.testId || !obj.codeA || !obj.partnerA) {
+ AppState.duoPendingInvite = null;
  AppState.couplePendingInvite = null;
- try { sessionStorage.removeItem(COUPLE_INVITE_SKEY); } catch (e) {}
+ try { sessionStorage.removeItem(DUO_INVITE_SKEY); sessionStorage.removeItem(COUPLE_INVITE_SKEY); } catch (e) {}
  return;
  }
- AppState.couplePendingInvite = { codeA, partnerA };
- try { sessionStorage.setItem(COUPLE_INVITE_SKEY, JSON.stringify({ codeA })); } catch (e) {}
+ AppState.duoPendingInvite = obj;
+ AppState.couplePendingInvite = obj;
+ try { sessionStorage.setItem(DUO_INVITE_SKEY, JSON.stringify({ testId: obj.testId, codeA: obj.codeA })); } catch (e) {}
+ }
+ function getPendingCoupleInvite() { return getPendingDuoInvite(); }
+ function setPendingCoupleInvite(codeA, partnerA) { setPendingDuoInvite(codeA ? { testId: 'lovemap', codeA, partnerA } : null); }
+
+ function renderDuoAvatar(testId, p, size = 96) {
+ if (testId === 'mbti') return renderMbtiAvatarSVG(p.visualId, size, size);
+ return renderExpVariantSVG(testId, p.visualId, size, size);
  }
 
- function encodeCoupleCode(pct, nick = '') {
- const nums = COUPLE_DIMS.map(k => Math.max(0, Math.min(100, Math.round(Number(pct && pct[k] !== undefined ? pct[k] : 50)))));
- const cleanNick = sanitizeCoupleNick(nick);
- return nums.join('-') + (cleanNick ? '~' + encodeURIComponent(cleanNick) : '');
- }
- function decodeCoupleCode(rawStr) {
- if (typeof rawStr !== 'string' || !rawStr.trim()) return null;
- let str = rawStr.trim();
- const tildeIdx = str.indexOf('~');
- const numPart = tildeIdx >= 0 ? str.slice(0, tildeIdx) : str;
- const nickPart = tildeIdx >= 0 ? str.slice(tildeIdx + 1) : '';
- if (!/^\d{1,3}(-\d{1,3}){5}$/.test(numPart)) return null;
- const vals = numPart.split('-').map(n => Math.max(0, Math.min(100, parseInt(n, 10))));
- const pct = {};
- COUPLE_DIMS.forEach((k, i) => { pct[k] = vals[i]; });
- let nick = '';
- if (nickPart) {
- try { nick = sanitizeCoupleNick(decodeURIComponent(nickPart)); }
- catch (e) { nick = sanitizeCoupleNick(nickPart); }
- }
- const lm = analyzeLoveMap({ pct });
- return { rawCode: encodeCoupleCode(pct, nick), name: nick, pct, arch: lm.arch, lm };
- }
- function buildCoupleUrl(codeA, codeB = '') {
- const base = window.location.href.split('#')[0];
- return codeB ? `${base}#/couple/lovemap/${codeA}/${codeB}` : `${base}#/couple/lovemap/${codeA}`;
- }
-
+ // --- Analyzers for all 5 Couple Personality Tests ---
  function analyzeCoupleLoveMap(a, b) {
  const nameA = a.name || 'TA';
  const nameB = b.name || '我';
  const weights = { ROM: 1.0, PRG: 1.1, WRD: 0.85, ACT: 0.85, PUR: 1.25, BND: 1.3 };
  let wSum = 0, wDiff = 0;
-
  const dims = COUPLE_DIMS.map(k => {
- const valA = a.pct[k] ?? 50;
- const valB = b.pct[k] ?? 50;
- const diff = Math.abs(valA - valB);
- const avg = Math.round((valA + valB) / 2);
- const w = weights[k] || 1;
- wSum += w;
- wDiff += w * diff;
+ const valA = a.pct[k] ?? 50, valB = b.pct[k] ?? 50;
+ const diff = Math.abs(valA - valB), avg = Math.round((valA + valB) / 2);
+ const w = weights[k] || 1; wSum += w; wDiff += w * diff;
  const status = diff <= 14 ? 'sync' : (diff <= 26 ? 'balance' : 'tension');
  const statusLabel = status === 'sync' ? '高度同频' : (status === 'balance' ? '互补微差' : '重点磨合');
  const meta = LOVEMAP_DIM_META[k];
  return { key: k, name: meta.name, short: meta.short, valA, valB, diff, avg, status, statusLabel };
  });
-
  const dMap = Object.fromEntries(dims.map(d => [d.key, d]));
- const avgWeightedDiff = wDiff / wSum;
  let bonus = 0;
  if (a.pct.WRD >= 55 && b.pct.WRD >= 55) bonus += 4;
  if (a.pct.ACT >= 55 && b.pct.ACT >= 55) bonus += 4;
  if (a.pct.PRG >= 60 && b.pct.PRG >= 60) bonus += 2.5;
- const rawScore = 98 - avgWeightedDiff * 0.72 + bonus;
- const score = Math.max(56, Math.min(97, Math.round(rawScore)));
-
- let chemTitle = '互补滋养 · 细水长流型';
- let chemTag = '温柔适配';
+ const score = Math.max(56, Math.min(97, Math.round(98 - (wDiff / wSum) * 0.72 + bonus)));
  const wrdActCross = (a.pct.WRD - a.pct.ACT >= 15 && b.pct.ACT - b.pct.WRD >= 15) || (b.pct.WRD - b.pct.ACT >= 15 && a.pct.ACT - a.pct.WRD >= 15);
- if (dMap.PUR.diff >= 25) {
- chemTitle = '张力碰撞 · 追逃磨合型';
- chemTag = '先哄还是先冷静';
- } else if (dMap.BND.diff >= 25) {
- chemTitle = '引力拉扯 · 远近边界型';
- chemTag = '贴贴 vs 留白';
- } else if (score >= 85) {
- chemTitle = '双向奔赴 · 高频共振型';
- chemTag = '天然默契';
- } else if (wrdActCross) {
- chemTitle = '爱语错频 · 互补翻译型';
- chemTag = '嘴甜 vs 行动';
- } else if (dMap.PRG.avg >= 65 && dMap.BND.avg >= 60) {
- chemTitle = '势均力敌 · 清醒拍档型';
- chemTag = '成年人恋爱';
- } else if (score < 74) {
- chemTitle = '反差吸引 · 慢热适配型';
- chemTag = '磨合出真知';
- }
-
- // Sweet Spots
+ let chemTitle = '互补滋养 · 细水长流型', chemTag = '温柔适配';
+ if (dMap.PUR.diff >= 25) { chemTitle = '张力碰撞 · 追逃磨合型'; chemTag = '先哄还是先冷静'; }
+ else if (dMap.BND.diff >= 25) { chemTitle = '引力拉扯 · 远近边界型'; chemTag = '贴贴 vs 留白'; }
+ else if (score >= 85) { chemTitle = '双向奔赴 · 高频共振型'; chemTag = '天然默契'; }
+ else if (wrdActCross) { chemTitle = '爱语错频 · 互补翻译型'; chemTag = '嘴甜 vs 行动'; }
+ else if (dMap.PRG.avg >= 65 && dMap.BND.avg >= 60) { chemTitle = '势均力敌 · 清醒拍档型'; chemTag = '成年人恋爱'; }
+ else if (score < 74) { chemTitle = '反差吸引 · 慢热适配型'; chemTag = '磨合出真知'; }
  const sweetSpots = [];
- const sortedSync = dims.slice().sort((x, y) => x.diff - y.diff);
- sortedSync.slice(0, 2).forEach(d => {
- if (d.diff <= 22) {
- sweetSpots.push(`<strong>${d.name}高度契合（差仅 ${d.diff} 分）：</strong>你们在「${d.short}」维度几乎同频（${esc(nameA)} ${d.valA} / ${esc(nameB)} ${d.valB}），相处不用费劲猜彼此的预期。`);
- }
+ dims.slice().sort((x, y) => x.diff - y.diff).slice(0, 2).forEach(d => {
+ if (d.diff <= 22) sweetSpots.push(`<strong>${d.name}高度契合（差仅 ${d.diff} 分）：</strong>你们在「${d.short}」维度几乎同频（${esc(nameA)} ${d.valA} / ${esc(nameB)} ${d.valB}），相处不用费劲猜彼此预期。`);
  });
- if (a.pct.WRD >= 58 && b.pct.WRD >= 58) {
- sweetSpots.push(`<strong>双高情绪价值：</strong>两人都吃真诚的肯定与专注深聊，彼此夸一句、聊透一件事就能瞬间充满安全感。`);
- } else if (a.pct.ACT >= 58 && b.pct.ACT >= 58) {
- sweetSpots.push(`<strong>行动贴贴双在线：</strong>你们都擅长用细节照顾和拥抱表达偏爱，是越相处越觉得踏实暖心的组合。`);
- }
- if (!sweetSpots.length) {
- sweetSpots.push(`<strong>强互补视角：</strong>${esc(nameA)}（${a.arch.name.split(' · ')[0]}）与 ${esc(nameB)}（${b.arch.name.split(' · ')[0]}）正好能带对方看见自己平时忽略的爱意通道。`);
- }
-
- // Conflict Alerts
+ if (a.pct.WRD >= 58 && b.pct.WRD >= 58) sweetSpots.push('<strong>双高情绪价值：</strong>两人都吃真诚肯定与专注深聊，夸一句就能瞬间满电。');
+ else if (a.pct.ACT >= 58 && b.pct.ACT >= 58) sweetSpots.push('<strong>行动贴贴双在线：</strong>你们都擅长用细节照顾和拥抱表达偏爱，越相处越踏实。');
+ if (!sweetSpots.length) sweetSpots.push(`<strong>强互补视角：</strong>${esc(nameA)}与 ${esc(nameB)}正好能带对方看见平时忽略的爱意通道。`);
  const alerts = [];
  if (dMap.PUR.diff >= 25) {
- const pursuer = a.pct.PUR > b.pct.PUR ? nameA : nameB;
- const withdrawer = a.pct.PUR > b.pct.PUR ? nameB : nameA;
- alerts.push(`<strong>经典「追逃循环」预警（破冰差 ${dMap.PUR.diff} 分）：</strong>吵架时「${esc(pursuer)}」急着当场聊透，「${esc(withdrawer)}」本能想静音冷静。最怕一方越追、另一方越躲。`);
+ const p = a.pct.PUR > b.pct.PUR ? nameA : nameB, w = a.pct.PUR > b.pct.PUR ? nameB : nameA;
+ alerts.push(`<strong>经典「追逃循环」预警（差 ${dMap.PUR.diff} 分）：</strong>吵架时「${esc(p)}」急着当场聊透，「${esc(w)}」本能想静音冷静。`);
  }
  if (dMap.BND.diff >= 25) {
- const spacer = a.pct.BND > b.pct.BND ? nameA : nameB;
- const merger = a.pct.BND > b.pct.BND ? nameB : nameA;
- alerts.push(`<strong>「贴贴 vs 留白」距离差（边界差 ${dMap.BND.diff} 分）：</strong>「${esc(spacer)}」需要独立空间充电，「${esc(merger)}」渴望更高频黏腻融合；提前说清独处时长能省一半误会。`);
+ const sp = a.pct.BND > b.pct.BND ? nameA : nameB, mg = a.pct.BND > b.pct.BND ? nameB : nameA;
+ alerts.push(`<strong>「贴贴 vs 留白」距离差（差 ${dMap.BND.diff} 分）：</strong>「${esc(sp)}」需要独立空间充电，「${esc(mg)}」渴望更高频融合。`);
  }
  if (wrdActCross || (dMap.WRD.diff >= 24 && dMap.ACT.diff >= 18)) {
- const wrdSide = a.pct.WRD > b.pct.WRD ? nameA : nameB;
- const actSide = a.pct.ACT > b.pct.ACT ? nameA : nameB;
- alerts.push(`<strong>爱语错频提醒：</strong>「${esc(wrdSide)}」更需要被口头肯定和深聊，「${esc(actSide)}」习惯靠默默做事表达爱——别让一方拼命干活、另一方却觉得“他根本不爱我”。`);
+ const ws = a.pct.WRD > b.pct.WRD ? nameA : nameB, as = a.pct.ACT > b.pct.ACT ? nameA : nameB;
+ alerts.push(`<strong>爱语错频提醒：</strong>「${esc(ws)}」要口头肯定和深聊，「${esc(as)}」靠默默干活表达爱，别错过彼此的信号。`);
  }
- if (dMap.ROM.diff >= 26) {
- const romSide = a.pct.ROM > b.pct.ROM ? nameA : nameB;
- const realSide = a.pct.ROM > b.pct.ROM ? nameB : nameA;
- alerts.push(`<strong>仪式感期望差（浪漫差 ${dMap.ROM.diff} 分）：</strong>「${esc(romSide)}」看重节日惊喜和氛围，「${esc(realSide)}」偏好务实省心；重要日子提前写进共享日历最稳。`);
- }
- if (!alerts.length) {
- alerts.push(`<strong>双稳态防平淡提醒：</strong>你们没有特别尖锐的摩擦雷区，但也因此容易过成默契“室友”。记得每隔两周安排一次放下手机的新鲜约会。`);
- }
-
- // Actionable Couple Pacts
- const pacts = [];
- if (dMap.PUR.diff >= 25) {
- pacts.push('<strong>暂停口令约定：</strong>吵架上头时可以说「我需要冷静 30–60 分钟，到点我一定主动回来抱你聊」，不许无期限冷战失联。');
- } else {
- pacts.push('<strong>绝不猜心约定：</strong>有小情绪直接用「刚才那件事让我有点委屈」开头，避免憋三天突然翻旧账。');
- }
- if (dMap.BND.diff >= 25) {
- pacts.push('<strong>充电时间约定：</strong>每人每周享有固定 2–3 小时无愧疚独处时段，结束时主动给对方一个拥抱或汇报「我充好电啦」。');
- } else {
- pacts.push('<strong>情绪接住约定：</strong>对方吐苦水时先问一句「你现在想听安慰抱抱，还是想一起想办法？」再开口。');
- }
- if (dMap.ROM.diff >= 26) {
- pacts.push('<strong>低门槛仪式约定：</strong>不需要昂贵惊喜，约定生日/纪念日提前三天各自备好一张手写小卡或一顿认真挑选的晚餐。');
- } else {
- pacts.push('<strong>周度夸夸约定：</strong>每周日睡前各自说一件对方本周让你觉得暖心的小事，把彼此的爱意翻译成听得懂的话。');
- }
-
+ if (dMap.ROM.diff >= 26) alerts.push(`<strong>仪式感期望差（差 ${dMap.ROM.diff} 分）：</strong>重要日子提前写进共享日历最稳妥。`);
+ if (!alerts.length) alerts.push('<strong>双稳态防平淡提醒：</strong>冲突雷区极少，记得每两周安排一次放下手机的新鲜约会。');
+ const pacts = [
+ dMap.PUR.diff >= 25 ? '<strong>暂停口令约定：</strong>吵架上头时可以说「冷静 30–60 分钟后我一定主动回来抱你聊」，不许无期限冷战。' : '<strong>绝不猜心约定：</strong>有小情绪直接用「刚才那件事让我有点委屈」开头，不憋到翻旧账。',
+ dMap.BND.diff >= 25 ? '<strong>充电时间约定：</strong>每人每周享有固定 2–3 小时无愧疚独处时段，结束时主动给个拥抱。' : '<strong>情绪接住约定：</strong>对方吐苦水时先问「想听安慰抱抱，还是想一起想办法？」再开口。',
+ dMap.ROM.diff >= 26 ? '<strong>低门槛仪式约定：</strong>生日/纪念日提前三天各自备好一张手写小卡或一顿认真挑选的晚餐。' : '<strong>周度夸夸约定：</strong>每周日睡前各自说一件对方本周让你暖心的小事。'
+ ];
  return { nameA, nameB, score, chemTitle, chemTag, dims, sweetSpots, alerts, pacts };
+ }
+
+ function analyzeDuoCouple(testId, a, b) {
+ if (testId === 'lovemap') return analyzeCoupleLoveMap(a, b);
+ const nameA = a.name || 'TA', nameB = b.name || '我';
+ const makeDim = (key, name, short, valA, valB) => {
+ const diff = Math.abs(valA - valB);
+ const status = diff <= 14 ? 'sync' : (diff <= 26 ? 'balance' : 'tension');
+ return { key, name, short, valA, valB, diff, status, statusLabel: status === 'sync' ? '高度同频' : (status === 'balance' ? '互补微差' : '重点磨合') };
+ };
+
+ if (testId === 'attachment') {
+ const dims = [makeDim('ANX', '依恋焦虑轴', '焦虑', a.anx, b.anx), makeDim('AVO', '依恋回避轴', '回避', a.avo, b.avo)];
+ const hasAnx = a.style === '焦虑型' || b.style === '焦虑型';
+ const hasAvo = a.style === '回避型' || b.style === '回避型';
+ const hasSec = a.style === '安全型' || b.style === '安全型';
+ const bothSec = a.style === '安全型' && b.style === '安全型';
+ const bothAvo = a.style === '回避型' && b.style === '回避型';
+ const bothAnx = a.style === '焦虑型' && b.style === '焦虑型';
+ const anxAvo = hasAnx && hasAvo;
+ let score = Math.max(58, Math.min(97, Math.round(96 - (dims[0].diff + dims[1].diff) * 0.42)));
+ let chemTitle = '互相镜像 · 慢热磨合型', chemTag = `${a.style} × ${b.style}`;
+ if (bothSec) { score = Math.max(score, 93); chemTitle = '双安全 · 低耗神仙眷侣'; chemTag = '黄金稳态'; }
+ else if (hasSec) { score = Math.max(score, 85); chemTitle = '治愈托底 · 稳态修复型'; chemTag = '一方稳全盘'; }
+ else if (anxAvo) { score = Math.min(score, 68); chemTitle = '高能追逃 · 彼此触发型'; chemTag = '最强拉扯'; }
+ else if (bothAvo) { chemTitle = '礼貌室友 · 双独立空间型'; chemTag = '低耗易冷'; }
+ else if (bothAnx) { chemTitle = '双向高敏 · 情绪共振型'; chemTag = '怕冷易上头'; }
+ else { chemTitle = '防御推拉 · 慢热信任型'; chemTag = '需高耐心'; }
+ const sweetSpots = [
+ bothSec ? '<strong>双高安全底座：</strong>都不爱试探查岗也不爱冷战躲避，沟通成本极低。' : hasSec ? '<strong>天然安全锚点：</strong>安全方能在波动时刻稳住气氛，带动关系慢慢走向踏实。' : '<strong>高度共鸣潜力：</strong>两个人都敏感细腻，一旦建立信任比一般情侣更懂彼此脆弱。',
+ `<strong>双轴坐标参照：</strong>${esc(nameA)}（${a.style}：${a.anx}/${a.avo}）vs ${esc(nameB)}（${b.style}：${b.anx}/${b.avo}）。`
+ ];
+ const alerts = [
+ anxAvo ? '<strong>追逃触发警报：</strong>回避方越退缩沉默，焦虑方越恐慌追问——必须先约定「暂停多久必回来」。' : bothAvo ? '<strong>静默疏离风险：</strong>都不爱主动开口求拥抱，小别扭容易拖成默契冷漠。' : bothAnx ? '<strong>焦虑放大器效应：</strong>一方回消息慢或语气平淡，很容易瞬间双双脑补最坏剧本。' : '<strong>防惯性误读提醒：</strong>对方安静不等于不爱，多一句「我此刻在忙/有点累」胜过百次猜测。'
+ ];
+ const pacts = [
+ '<strong>安心报备暗号：</strong>忙碌或情绪低落时先发一句「今天有点累，晚点主动抱你」，别让对方猜。',
+ '<strong>不贴标签约定：</strong>吵架时不指责「你就是太冷漠/太作」，改成说「我此刻有点害怕被忽略」。',
+ '<strong>每周安全感复盘：</strong>每周挑 10 分钟问彼此「这周哪一刻觉得最被偏爱、哪一刻有点不安？」。'
+ ];
+ return { nameA, nameB, score, chemTitle, chemTag, dims, sweetSpots, alerts, pacts };
+ }
+
+ if (testId === 'mbti') {
+ const dims = [
+ makeDim('EI', '外倾能量 (E)', 'E/I', a.pct.EI, b.pct.EI),
+ makeDim('SN', '直觉洞察 (N)', 'N/S', a.pct.SN, b.pct.SN),
+ makeDim('TF', '理性思考 (T)', 'T/F', a.pct.TF, b.pct.TF),
+ makeDim('JP', '计划秩序 (J)', 'J/P', a.pct.JP, b.pct.JP)
+ ];
+ const sameLetters = [0,1,2,3].filter(i => a.typeCode[i] === b.typeCode[i]).length;
+ const avgDiff = dims.reduce((s, d) => s + d.diff, 0) / 4;
+ const score = Math.max(60, Math.min(96, Math.round(92 - avgDiff * 0.48 + (sameLetters === 2 ? 6 : (sameLetters >= 3 ? 4 : 0)))));
+ let chemTitle = '黄金互补 · 双向解锁型', chemTag = `${a.typeCode} × ${b.typeCode}`;
+ if (a.typeCode === b.typeCode) { chemTitle = '灵魂镜像 · 同频双生型'; chemTag = `双 ${a.typeCode}`; }
+ else if (a.typeCode[1] === b.typeCode[1] && a.typeCode[2] !== b.typeCode[2]) { chemTitle = '理性×共情 · 翻译拍档型'; chemTag = `同 ${a.typeCode[1]} 互补`; }
+ else if (a.typeCode[1] !== b.typeCode[1]) { chemTitle = '脑洞×落地 · 现实拼图型'; chemTag = 'N/S 互补'; }
+ else if (sameLetters >= 3) { chemTitle = '高配默契 · 轻盈同路型'; chemTag = `${sameLetters}/4 字母相同`; }
+ const sweetSpots = dims.slice().sort((x, y) => x.diff - y.diff).slice(0, 2).map(d => `<strong>${d.name}合拍（差 ${d.diff}）：</strong>你们在这条轴上步调接近，${esc(nameA)}（${a.typeCode}）与 ${esc(nameB)}（${b.typeCode}）很容易一眼懂彼此。`);
+ const alerts = [];
+ if (Math.abs(a.pct.TF - b.pct.TF) >= 24) alerts.push('<strong>T/F 吵架翻译预警：</strong>一个急着给逻辑解法，一个只要先抱抱顺毛——吵架前先说「我现在要安慰还是建议」。');
+ if (Math.abs(a.pct.JP - b.pct.JP) >= 24) alerts.push('<strong>J/P 旅行规划战：</strong>一个要提前做完攻略表，一个想睡到自然醒随性逛，建议每人各排一半行程。');
+ if (Math.abs(a.pct.SN - b.pct.SN) >= 24) alerts.push('<strong>N/S 频道差：</strong>一个爱聊未来畅想与隐喻，一个关心眼下细节和预算，沟通时把抽象愿景配一个具体例子。');
+ if (!alerts.length) alerts.push('<strong>相似盲区提醒：</strong>两人太像时容易同时掉进同一个认知盲区，重大决定不妨找个反差朋友参谋。');
+ const pacts = [
+ '<strong>吵架先切频道：</strong>开口先确认「先安抚情绪 5 分钟，再一起拆解事实问题」。',
+ '<strong>尊重充能开关：</strong>外倾方多找朋友放电，内倾方留足静音独处时间，别强行绑定。',
+ '<strong>分工各自发光：</strong>发散/构想交给 N，细节落地交给 S；排期交给 J，临场惊喜交给 P。'
+ ];
+ return { nameA, nameB, score, chemTitle, chemTag, dims, sweetSpots, alerts, pacts };
+ }
+
+ if (testId === 'sbti') {
+ const meta = [['S', '社恐伪装'], ['R', '精神内耗'], ['D', '死线战神'], ['T', '毒舌克制'], ['C', '清醒冷眼']];
+ const dims = meta.map(([k, n]) => makeDim(k, n, n.slice(0, 2), a.pct[k], b.pct[k]));
+ const avgDiff = dims.reduce((s, d) => s + d.diff, 0) / 5;
+ const score = Math.max(62, Math.min(98, Math.round(96 - avgDiff * 0.6)));
+ let chemTitle = '反差搭子 · 互怼保鲜型', chemTag = 'SBTI 双人局';
+ if (a.pct.D >= 65 && b.pct.D >= 65) { chemTitle = '双死线战神 · 卡点默契组'; chemTag = '约出门必迟到'; }
+ else if (a.pct.T >= 65 && b.pct.T >= 65) { chemTitle = '双毒舌弹幕 · 背地锐评局'; chemTag = '眼神一碰就懂'; }
+ else if (a.pct.S >= 65 && b.pct.S >= 65) { chemTitle = '高伪装联盟 · 礼貌退场组'; chemTag = '社恐互救'; }
+ else if (Math.abs(a.pct.R - b.pct.R) >= 28) { chemTitle = '清醒×内耗 · 互相救赎组'; chemTag = '情绪稳压器'; }
+ const sweetSpots = [
+ `<strong>默契度 ${score}%：</strong>「${a.arch.name}」×「${b.arch.name}」——${dims.slice().sort((x,y)=>x.diff-y.diff)[0].name}最同频（差仅 ${dims.slice().sort((x,y)=>x.diff-y.diff)[0].diff}）。`,
+ a.pct.T >= 60 && b.pct.T >= 60 ? '<strong>4K 吐槽同频：</strong>别人眼里体面微笑，你们私底下已经对完一万条弹幕。' : '<strong>性格互补缓冲：</strong>刚好能帮对方治一治最头疼的当代精神小毛病。'
+ ];
+ const alerts = [
+ a.pct.D >= 65 && b.pct.D >= 65 ? '<strong>双向拖延警报：</strong>如果没人设闹钟，纪念日订餐厅和出门收拾都会拖到最后一分钟。' : a.pct.R >= 65 && b.pct.R >= 65 ? '<strong>深夜内耗叠加：</strong>容易因为对方一个少加的波浪号双双失眠复盘。' : '<strong>社交电量错峰：</strong>一人想提前溜回家、一人还想再续摊时，允许各自先撤别硬撑。'
+ ];
+ const pacts = [
+ '<strong>取消聚会不内疚：</strong>双方临时都想鸽局在家躺平时，可以直接发「今天零电量申请宅家」暗号。',
+ '<strong>消息免过度解读：</strong>打字不加表情包≠生气了，忙的时候直接回个「收到晚点细说」。',
+ '<strong>吐槽限时公约：</strong>允许每晚一起锐评 10 分钟日常槽点，笑完立刻切换开心模式。'
+ ];
+ return { nameA, nameB, score, chemTitle, chemTag, dims, sweetSpots, alerts, pacts };
+ }
+
+ // bigfive
+ const bfMeta = [['O', '开放好奇 (O)'], ['C', '尽责自律 (C)'], ['E', '外向热情 (E)'], ['A', '宜人共情 (A)'], ['N', '情绪敏感 (N)']];
+ const dims = bfMeta.map(([k, n]) => makeDim(k, n, k, a.pct[k], b.pct[k]));
+ const avgDiff = dims.reduce((s, d) => s + d.diff, 0) / 5;
+ const score = Math.max(58, Math.min(97, Math.round(96 - avgDiff * 0.65 + (a.pct.A >= 60 && b.pct.A >= 60 ? 3 : 0))));
+ let chemTitle = '长久兼容 · 互补生活派', chemTag = '大五相处画像';
+ if (Math.abs(a.pct.C - b.pct.C) >= 25) { chemTitle = '秩序×随性 · 家务协商局'; chemTag = '尽责落差'; }
+ else if (Math.abs(a.pct.N - b.pct.N) >= 25) { chemTitle = '稳压器×高敏 · 情绪互补组'; chemTag = '敏感受护'; }
+ else if (score >= 86) { chemTitle = '生活底盘 · 高度同频组'; chemTag = '久处不累'; }
+ const sweetSpots = dims.slice().sort((x, y) => x.diff - y.diff).slice(0, 2).map(d => `<strong>${d.name}同步（差 ${d.diff}）：</strong>长期一起生活在这方面极少产生内耗。`);
+ const alerts = [];
+ if (Math.abs(a.pct.C - b.pct.C) >= 24) alerts.push('<strong>自律/随性落差：</strong>高尽责方别替随性方把活全包了再委屈，明确各自负责区域最省心。');
+ if (Math.abs(a.pct.N - b.pct.N) >= 24) alerts.push('<strong>情绪温度差：</strong>低敏感方觉得「多大点事」，高敏感方其实很难受——先承认对方感受真实存在。');
+ if (Math.abs(a.pct.E - b.pct.E) >= 24) alerts.push('<strong>社交频次差：</strong>一个周末想出门见人、一个只想静音充电，轮流迁就才舒服。');
+ if (!alerts.length) alerts.push('<strong>稳定期提醒：</strong>你们的大五结构相当兼容，偶尔尝试新体验能持续保鲜。');
+ const pacts = [
+ '<strong>生活分工白纸黑字：</strong>按各自擅长认领家务与账单，别靠默契硬猜。',
+ '<strong>不否定情绪阈值：</strong>敏感方说担心时，平稳方先抱一下再一起看概率。',
+ '<strong>双人充电配额：</strong>每月既有热闹聚会，也保留至少一个安静二人世界周末。'
+ ];
+ return { nameA, nameB, score, chemTitle, chemTag, dims, sweetSpots, alerts, pacts };
+ }
+
+ // --- Analyzer for all 5 Behavioral PK Challenges ---
+ function analyzeDuoPK(testId, a, b) {
+ const nameA = a.name || 'TA', nameB = b.name || '我';
+ // winner: 'A' | 'B' | 'tie'
+ let winner = 'tie', marginText = '势均力敌，打成平手！', rows = [], commentary = '', tip = '';
+ const row = (label, txtA, txtB, w) => ({ label, txtA, txtB, win: w });
+
+ if (testId === 'schulte') {
+ if (a.totalSec !== b.totalSec) winner = a.totalSec < b.totalSec ? 'A' : 'B';
+ else if (a.mistakes !== b.mistakes) winner = a.mistakes < b.mistakes ? 'A' : 'B';
+ const diffSec = Math.abs(a.totalSec - b.totalSec).toFixed(2);
+ if (winner !== 'tie') marginText = `快了 ${diffSec} 秒`;
+ rows = [
+ row('总耗时（越快越强）', `${a.totalSec}s`, `${b.totalSec}s`, a.totalSec === b.totalSec ? 'tie' : (a.totalSec < b.totalSec ? 'A' : 'B')),
+ row('误触次数（越少越稳）', `${a.mistakes} 次`, `${b.mistakes} 次`, a.mistakes === b.mistakes ? 'tie' : (a.mistakes < b.mistakes ? 'A' : 'B')),
+ row('单格平均定位', `${a.perCellMs}ms`, `${b.perCellMs}ms`, a.perCellMs === b.perCellMs ? 'tie' : (a.perCellMs < b.perCellMs ? 'A' : 'B'))
+ ];
+ commentary = winner === 'tie' ? '毫秒级神同步，你们俩的眼手协同速度简直是一个模子刻出来的。' : `${esc(winner === 'A' ? nameA : nameB)}外周视觉扫描更快一筹，一局 30 秒不服随时重开反杀！`;
+ tip = '小技巧：目光尽量锁定 3 号位正中心，用余光扫四周数字，比逐行乱看快 20%。';
+ } else if (testId === 'chimp') {
+ if (a.maxLevel !== b.maxLevel) winner = a.maxLevel > b.maxLevel ? 'A' : 'B';
+ else if (a.strikes !== b.strikes) winner = a.strikes < b.strikes ? 'A' : 'B';
+ if (winner !== 'tie') marginText = a.maxLevel !== b.maxLevel ? `领先 ${Math.abs(a.maxLevel - b.maxLevel)} 关` : `少失误 ${Math.abs(a.strikes - b.strikes)} 次`;
+ rows = [
+ row('最高通过位数', `${a.maxLevel} 位`, `${b.maxLevel} 位`, a.maxLevel === b.maxLevel ? 'tie' : (a.maxLevel > b.maxLevel ? 'A' : 'B')),
+ row('累计失误次数', `${a.strikes}/3`, `${b.strikes}/3`, a.strikes === b.strikes ? 'tie' : (a.strikes < b.strikes ? 'A' : 'B'))
+ ];
+ commentary = winner === 'tie' ? '两颗大脑的瞬时照相记忆完全打平！' : `${esc(winner === 'A' ? nameA : nameB)}的空间快照容量更猛，点完“1”之后画面记得更牢。`;
+ tip = '小技巧：别按 1→9 死背，先扫一眼 1-4 的几何连线形状再点 1。';
+ } else if (testId === 'span') {
+ if (a.maxSpan !== b.maxSpan) winner = a.maxSpan > b.maxSpan ? 'A' : 'B';
+ else if (a.accuracy !== b.accuracy) winner = a.accuracy > b.accuracy ? 'A' : 'B';
+ else if (a.avgPerCharRt !== b.avgPerCharRt) winner = a.avgPerCharRt < b.avgPerCharRt ? 'A' : 'B';
+ if (winner !== 'tie') marginText = a.maxSpan !== b.maxSpan ? `多记 ${Math.abs(a.maxSpan - b.maxSpan)} 位数字` : '同广度拼提取精度胜出';
+ rows = [
+ row('最大数字广度', `${a.maxSpan} 位`, `${b.maxSpan} 位`, a.maxSpan === b.maxSpan ? 'tie' : (a.maxSpan > b.maxSpan ? 'A' : 'B')),
+ row('轮次正确率', `${a.accuracy}%`, `${b.accuracy}%`, a.accuracy === b.accuracy ? 'tie' : (a.accuracy > b.accuracy ? 'A' : 'B')),
+ row('单字提取耗时', `${a.avgPerCharRt}ms`, `${b.avgPerCharRt}ms`, a.avgPerCharRt === b.avgPerCharRt ? 'tie' : (a.avgPerCharRt < b.avgPerCharRt ? 'A' : 'B'))
+ ];
+ commentary = winner === 'tie' ? '语音回路带宽完全一致！' : `${esc(winner === 'A' ? nameA : nameB)}的短时缓存更大，高负荷下依然稳稳复述出来。`;
+ tip = '小技巧：在心里把 8 位数字切成「3-3-2」节奏组块默念，轻松突破 7±2 上限。';
+ } else if (testId === 'bart') {
+ if (a.totalBank !== b.totalBank) winner = a.totalBank > b.totalBank ? 'A' : 'B';
+ else if (a.popRate !== b.popRate) winner = a.popRate < b.popRate ? 'A' : 'B';
+ if (winner !== 'tie') marginText = `多赢 ${Math.abs(a.totalBank - b.totalBank)} 分`;
+ rows = [
+ row('累计落袋总分', `${a.totalBank} 分`, `${b.totalBank} 分`, a.totalBank === b.totalBank ? 'tie' : (a.totalBank > b.totalBank ? 'A' : 'B')),
+ row('安全均充次数', `${a.adjAvgPumps} 次`, `${b.adjAvgPumps} 次`, 'tie'),
+ row('爆裂率（风控）', `${a.popRate}%`, `${b.popRate}%`, a.popRate === b.popRate ? 'tie' : (a.popRate < b.popRate ? 'A' : 'B'))
+ ];
+ commentary = winner === 'tie' ? '同样的赌性、同样的运气，打平！' : `${esc(winner === 'A' ? nameA : nameB)}在贪婪与止盈之间拿捏得更准！`;
+ tip = '博弈提示：爆裂率超过 35% 往往说明“上头追损”，稳定 5–8 次落袋最香。';
+ } else {
+ // pvt: if lapses differ by >= 2, fewer lapses wins; else faster meanRt wins
+ const lapseGap = Math.abs(a.lapses - b.lapses);
+ if (lapseGap >= 2) winner = a.lapses < b.lapses ? 'A' : 'B';
+ else if (a.meanRt !== b.meanRt) winner = a.meanRt < b.meanRt ? 'A' : 'B';
+ else if (a.lapses !== b.lapses) winner = a.lapses < b.lapses ? 'A' : 'B';
+ if (winner !== 'tie') marginText = lapseGap >= 2 ? `少走神 ${lapseGap} 次` : `快了 ${Math.abs(a.meanRt - b.meanRt)}ms`;
+ rows = [
+ row('平均反应时', `${a.meanRt}ms`, `${b.meanRt}ms`, a.meanRt === b.meanRt ? 'tie' : (a.meanRt < b.meanRt ? 'A' : 'B')),
+ row('最快单次反应', `${a.fastestRt}ms`, `${b.fastestRt}ms`, a.fastestRt === b.fastestRt ? 'tie' : (a.fastestRt < b.fastestRt ? 'A' : 'B')),
+ row('微走神 (>500ms)', `${a.lapses} 次`, `${b.lapses} 次`, a.lapses === b.lapses ? 'tie' : (a.lapses < b.lapses ? 'A' : 'B')),
+ row('提前抢跑', `${a.falseStarts} 次`, `${b.falseStarts} 次`, a.falseStarts === b.falseStarts ? 'tie' : (a.falseStarts < b.falseStarts ? 'A' : 'B'))
+ ];
+ commentary = winner === 'tie' ? '神经警觉度如出一辙，简直双生反应！' : `${esc(winner === 'A' ? nameA : nameB)}的 45 秒持续警觉更稳更快。`;
+ tip = '公平判定规则：微走神相差 ≥ 2 次优先比专注稳定性，否则直接比毫秒均时。';
+ }
+
+ const winName = winner === 'tie' ? '平局' : (winner === 'A' ? nameA : nameB);
+ return { nameA, nameB, winner, winName, marginText, rows, commentary, tip };
  }
 
  function copyPlainText(text, okMsg) {
@@ -8521,140 +8942,189 @@
  }
  }
 
- function getLatestLoveMapRecord() {
- const recs = StorageManager.getRecords('lovemap');
+ function getLatestRecordForTest(testId) {
+ const recs = StorageManager.getRecords(testId);
  return recs.length ? recs[recs.length - 1] : null;
  }
+ function getLatestLoveMapRecord() { return getLatestRecordForTest('lovemap'); }
 
- function copyCoupleInvite(mode = 'text') {
- const rec = getLatestLoveMapRecord();
- if (!rec || !rec.metrics || !rec.metrics.pct) {
- showToast('请先完成一次亲密恋爱画像测评');
- return;
- }
+ function copyDuoInvite(testId, mode = 'text') {
+ const cfg = DUO_CONFIGS[testId];
+ if (!cfg) return;
+ const rec = getLatestRecordForTest(testId);
+ if (!rec || !rec.metrics) { showToast('请先完成一次该实验测评'); return; }
  const inputEl = document.getElementById('couple-nick-input');
  const nick = inputEl ? saveCoupleNick(inputEl.value) : getSavedCoupleNick();
- const codeA = encodeCoupleCode(rec.metrics.pct, nick);
- const url = buildCoupleUrl(codeA);
- const archShort = rec.metrics.archName.split(' · ')[0];
+ const codeA = encodeDuoCode(testId, rec.metrics, nick);
+ const url = buildDuoUrl(testId, codeA);
+ const decoded = decodeDuoCode(testId, codeA);
+ const tTitle = TESTS[testId].title;
  if (mode === 'url') {
- copyPlainText(url, '已复制双人合盘邀请链接，发给微信里的 TA 即可');
- } else {
+ copyPlainText(url, cfg.mode === 'pk' ? '已复制战书链接，发给微信好友即可 PK' : '已复制双人合盘邀请链接，发给微信里的 TA 即可');
+ return;
+ }
  const sender = nick ? `我是${nick}，` : '';
- const msg = `${sender}刚测完「亲密恋爱画像」，结果是【${archShort}】✨\n你也花 2 分钟测一下，不用登录，点开直接生成咱俩的双人恋爱合盘（契合度 + 吵架预警）：\n${url}`;
- copyPlainText(msg, '已复制微信邀请文案 + 链接，直接粘贴发送即可！');
+ const msg = cfg.mode === 'pk'
+ ? `⚔️ ${sender}刚在「${tTitle}」打出【${decoded.summaryText}】！\n不服来战，不用登录，点开直接跟我 PK 判胜负：\n${url}`
+ : `💌 ${sender}刚测完「${tTitle}」，结果是【${decoded.badgeLabel}】✨\n你也花 2 分钟测一下，不用登录，点开直接生成咱俩的双人合盘：\n${url}`;
+ copyPlainText(msg, cfg.mode === 'pk' ? '已复制战书文案 + 链接，直接粘贴发群里！' : '已复制微信邀请文案 + 链接，直接粘贴发送即可！');
  }
- }
+ function copyCoupleInvite(mode = 'text') { return copyDuoInvite('lovemap', mode); }
 
- function scrollToCoupleInvite() {
+ function scrollToDuoInvite() {
  const el = document.getElementById('couple-invite-card');
  if (!el) return;
  el.scrollIntoView({ behavior: 'smooth', block: 'center' });
  el.classList.add('couple-pulse-hi');
  setTimeout(() => el.classList.remove('couple-pulse-hi'), 1600);
  }
+ function scrollToCoupleInvite() { return scrollToDuoInvite(); }
 
- function openCoupleView(rawCodeA, rawCodeB = null, opts = {}) {
+ function openDuoView(testId, rawCodeA, rawCodeB = null, opts = {}) {
+ const cfg = DUO_CONFIGS[testId];
+ if (!cfg) { goLobby({ skipHash: true }); return; }
  StageCleanup.clearAll();
- const partnerA = decodeCoupleCode(rawCodeA);
+ const partnerA = decodeDuoCode(testId, rawCodeA);
  if (!partnerA) {
- showToast('合盘链接已失效或格式有误');
+ showToast('链接已失效或格式有误');
  goLobby({ skipHash: true });
  return;
  }
- let partnerB = null;
- let codeB = '';
+ let partnerB = null, codeB = '';
  if (rawCodeB) {
- partnerB = decodeCoupleCode(rawCodeB);
+ partnerB = decodeDuoCode(testId, rawCodeB);
  if (partnerB) codeB = partnerB.rawCode;
  } else {
- const localRec = getLatestLoveMapRecord();
- if (localRec && localRec.metrics && localRec.metrics.pct) {
+ const localRec = getLatestRecordForTest(testId);
+ if (localRec && localRec.metrics) {
  const myNick = getSavedCoupleNick() || '我';
- const lmB = analyzeLoveMap({ pct: localRec.metrics.pct });
- codeB = encodeCoupleCode(localRec.metrics.pct, myNick);
- partnerB = { rawCode: codeB, name: myNick, pct: localRec.metrics.pct, arch: lmB.arch, lm: lmB };
+ codeB = encodeDuoCode(testId, localRec.metrics, myNick);
+ partnerB = decodeDuoCode(testId, codeB);
  }
  }
  const codeA = partnerA.rawCode;
+ const data = { testId, mode: cfg.mode, codeA, partnerA, codeB, partnerB };
  AppState.view = 'couple';
- AppState.activeTestId = 'lovemap';
+ AppState.activeTestId = testId;
  AppState.stageData = null;
- AppState.coupleViewData = { codeA, partnerA, codeB, partnerB };
+ AppState.duoViewData = data;
+ AppState.coupleViewData = data;
  if (!opts.skipHash) {
- const targetPath = codeB ? `/couple/lovemap/${codeA}/${codeB}` : `/couple/lovemap/${codeA}`;
+ const targetPath = codeB ? `/${cfg.prefix}/${testId}/${codeA}/${codeB}` : `/${cfg.prefix}/${testId}/${codeA}`;
  if (opts.replaceHash) Router.replaceHash(targetPath);
  else Router.setHash(targetPath);
  }
  render();
  window.scrollTo({ top: 0, behavior: 'auto' });
  }
+ function openCoupleView(rawCodeA, rawCodeB = null, opts = {}) { return openDuoView('lovemap', rawCodeA, rawCodeB, opts); }
 
- function startCoupleQuizFromInvite() {
- const d = AppState.coupleViewData;
+ function startDuoQuizFromInvite() {
+ const d = AppState.duoViewData || AppState.coupleViewData;
  if (!d || !d.partnerA) return;
+ const cfg = DUO_CONFIGS[d.testId];
  const inp = document.getElementById('couple-invite-b-nick');
  if (inp) saveCoupleNick(inp.value);
- setPendingCoupleInvite(d.codeA, d.partnerA);
- startTest('lovemap', { deferRender: true });
+ setPendingDuoInvite({ testId: d.testId, codeA: d.codeA, partnerA: d.partnerA });
+ if (cfg.mode === 'pk') {
+ quickReplayProbe(d.testId);
+ } else {
+ startTest(d.testId, { deferRender: true });
  startQuestionnaireRun();
  window.scrollTo({ top: 0, behavior: 'auto' });
  }
+ }
+ function startCoupleQuizFromInvite() { return startDuoQuizFromInvite(); }
 
  function cancelCouplePending() {
- setPendingCoupleInvite(null, null);
+ setPendingDuoInvite(null);
  render();
  }
 
- function copyCoupleResultLink(mode = 'text') {
- const d = AppState.coupleViewData;
+ function copyDuoResultLink(mode = 'text') {
+ const d = AppState.duoViewData || AppState.coupleViewData;
  if (!d || !d.partnerA || !d.partnerB) return;
- const url = buildCoupleUrl(d.codeA, d.codeB);
- const res = analyzeCoupleLoveMap(d.partnerA, d.partnerB);
- if (mode === 'url') {
- copyPlainText(url, '已复制双人合盘结果链接');
+ const url = buildDuoUrl(d.testId, d.codeA, d.codeB);
+ const tTitle = TESTS[d.testId].title;
+ if (mode === 'url') { copyPlainText(url, '已复制对比结果链接'); return; }
+ if (d.mode === 'pk') {
+ const res = analyzeDuoPK(d.testId, d.partnerA, d.partnerB);
+ const msg = `⚔️ 「${tTitle}」PK 战报！\n${res.nameA}（${d.partnerA.primaryText}）VS ${res.nameB}（${d.partnerB.primaryText}）\n结果：${res.winner === 'tie' ? '平局！' : `${res.winName} 胜出（${res.marginText}）`}\n点击查看详细对比：\n${url}`;
+ copyPlainText(msg, '已复制 PK 战报文案 + 链接，快发回群里！');
  } else {
- const msg = `我们刚合盘完「亲密恋爱画像」💗\n${res.nameA} × ${res.nameB} 契合度 ${res.score}%【${res.chemTitle}】\n点开直接看咱俩的 6 维对比 + 吵架预警：\n${url}`;
+ const res = analyzeDuoCouple(d.testId, d.partnerA, d.partnerB);
+ const msg = `💗 我们刚合盘完「${tTitle}」\n${res.nameA} × ${res.nameB} 契合度 ${res.score}%【${res.chemTitle}】\n点开直接看详细对比：\n${url}`;
  copyPlainText(msg, '已复制双人合盘回传文案 + 链接，快发给 TA 看！');
  }
  }
+ function copyCoupleResultLink(mode = 'text') { return copyDuoResultLink(mode); }
 
  function copyCoupleAiPrompt() {
- const d = AppState.coupleViewData;
- if (!d || !d.partnerA || !d.partnerB) return;
- const res = analyzeCoupleLoveMap(d.partnerA, d.partnerB);
- const dimLines = res.dims.map(x => `- ${x.name}：${res.nameA} ${x.valA}/100 vs ${res.nameB} ${x.valB}/100（差值 ${x.diff}，${x.statusLabel}）`).join('\n');
- const prompt = `请你作为理性温暖的亲密关系心理分析师，根据以下双人「亲密恋爱画像」实测数据，帮我们剖析相处优势、最容易爆发的隐形矛盾、以及 3 条可以马上落地的沟通约定（直接说人话，少空话鸡汤）：\n\n【基本信息】\n- ${res.nameA}：${d.partnerA.arch.name}（核心爱语：${d.partnerA.lm.loveLanguageLabel}；冲突：${d.partnerA.lm.conflictLabel}）\n- ${res.nameB}：${d.partnerB.arch.name}（核心爱语：${d.partnerB.lm.loveLanguageLabel}；冲突：${d.partnerB.lm.conflictLabel}）\n- 综合契合度：${res.score}% · ${res.chemTitle}\n\n【六维对比（0–100，中值 50）】\n${dimLines}\n\n请重点回答：\n1. 我们俩最容易因为什么小事引发误会？\n2. 当我们起冲突时，双方各自最该忍住什么动作、先说哪一句话？\n3. 怎么把彼此的爱意翻译成对方真正听得懂的信号？`;
- copyPlainText(prompt, '已复制 AI 双人合盘分析提示词，可直接发给 ChatGPT/Gemini/DeepSeek');
+ const d = AppState.duoViewData || AppState.coupleViewData;
+ if (!d || !d.partnerA || !d.partnerB || d.mode !== 'couple') return;
+ const res = analyzeDuoCouple(d.testId, d.partnerA, d.partnerB);
+ const tTitle = TESTS[d.testId].title;
+ const dimLines = res.dims.map(x => `- ${x.name}：${res.nameA} ${x.valA} vs ${res.nameB} ${x.valB}（差 ${x.diff}，${x.statusLabel}）`).join('\n');
+ const prompt = `请你作为理性温暖的心理学分析师，根据以下双人《${tTitle}》合盘数据，直接说人话分析相处优势、最易爆发的矛盾和 3 条可落地约定：\n- ${res.nameA}：${d.partnerA.badgeLabel}\n- ${res.nameB}：${d.partnerB.badgeLabel}\n- 契合度：${res.score}% · ${res.chemTitle}\n\n【维度对比】\n${dimLines}\n\n请重点回答：1. 我们最容易在哪件事上误会？2. 起冲突时双方各自先说什么话最有效？`;
+ copyPlainText(prompt, '已复制 AI 双人合盘提示词，可粘贴给 AI 深度解析');
+ }
+
+ function renderDuoInviteCardHTML(testId) {
+ const cfg = DUO_CONFIGS[testId];
+ if (!cfg) return '';
+ const isPk = cfg.mode === 'pk';
+ return `
+ <section id="couple-invite-card" class="couple-invite-card" style="margin-top:16px;${isPk ? 'background:linear-gradient(135deg, rgba(255,149,0,0.10) 0%, rgba(0,122,255,0.08) 100%), var(--bg-card); border-color:rgba(255,149,0,0.28);' : ''}">
+ <div class="report-block-head" style="margin-bottom:6px;">
+ <div class="report-block-title"><span>${isPk ? '⚔️ 向好友下战书 PK 成绩' : '💌 邀请对象 / 好友双人合盘'}</span></div>
+ <span class="badge ${isPk ? 'badge-orange' : 'badge-indigo'}">免服务器 · 微信直开</span>
+ </div>
+ <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
+ ${isPk ? '你的本局成绩会编码进链接里（不上传服务器）。发给微信群或好友，对方点开直接开玩并自动判胜负！' : '你的维度分会被安全编码进链接里（不上传任何服务器）。发给微信里的 TA 测完，立刻生成双人契合度、雷区预警与相处约定。'}
+ </p>
+ <div class="couple-invite-row">
+ <input id="couple-nick-input" class="couple-nick-input" type="text" maxlength="10" placeholder="${isPk ? '你的昵称（可选，如：阿杰）' : '你的昵称（可选，如：小林）'}" value="${esc(getSavedCoupleNick())}" oninput="saveCoupleNick(this.value)" />
+ <button class="btn btn-primary btn-sm" type="button" onclick="copyDuoInvite('${testId}', 'text')">${isPk ? '复制战书文案 + 链接' : '复制微信邀请文案 + 链接'}</button>
+ <button class="btn btn-secondary btn-sm" type="button" onclick="copyDuoInvite('${testId}', 'url')">仅复制链接</button>
+ </div>
+ </section>`;
  }
 
  function renderCouplePage() {
- const d = AppState.coupleViewData;
+ const d = AppState.duoViewData || AppState.coupleViewData;
  if (!d || !d.partnerA) return renderLobby();
- const a = d.partnerA;
- const nameA = a.name || 'TA';
+ const cfg = DUO_CONFIGS[d.testId];
+ const tTitle = TESTS[d.testId].title;
+ const a = d.partnerA, nameA = a.name || 'TA';
+ const isPk = d.mode === 'pk';
 
- // Mode A: 邀请落地页（对方尚未测过）
+ // Mode A: 邀请 / 战书落地页
  if (!d.partnerB) {
  const savedNick = getSavedCoupleNick();
  return `
  ${renderTopNav()}
  <main class="container${AppState._shouldAnimate ? ' animate-enter' : ''}">
- <section class="couple-landing-card">
- <span class="badge badge-indigo" style="margin-bottom:12px;">💌 双人恋爱合盘邀请</span>
- <div style="margin:6px auto 12px; width:126px; height:126px; display:flex; align-items:center; justify-content:center;">
- ${renderExpVariantSVG('lovemap', a.arch.id, 120, 120)}
+ <section class="couple-landing-card" style="${isPk ? 'background:linear-gradient(160deg, rgba(255,149,0,0.11) 0%, rgba(0,122,255,0.08) 100%), var(--bg-card); border-color:rgba(255,149,0,0.28);' : ''}">
+ <span class="badge ${isPk ? 'badge-orange' : 'badge-indigo'}" style="margin-bottom:12px;">${isPk ? `⚔️ ${tTitle} · 好友战书` : `💌 ${cfg.label}邀请`}</span>
+ <div style="margin:6px auto 10px; width:120px; height:120px; display:flex; align-items:center; justify-content:center;">
+ ${renderDuoAvatar(d.testId, a, 114)}
  </div>
- <h1 class="heading-tight" style="font-size:22px; font-weight:700; margin-bottom:8px;">「${esc(nameA)}」邀请你解锁<br>双人恋爱合盘</h1>
+ <h1 class="heading-tight" style="font-size:22px; font-weight:700; margin-bottom:8px;">${isPk ? `「${esc(nameA)}」向你发起<br>${tTitle}挑战！` : `「${esc(nameA)}」邀请你解锁<br>${cfg.label}`}</h1>
+ ${isPk ? `
+ <div class="pk-score-box">
+ <div style="font-size:11.5px; color:var(--text-tertiary); margin-bottom:4px;">守擂成绩</div>
+ <div class="tnum" style="font-size:28px; font-weight:900; color:#D97706;">${esc(a.primaryText)}</div>
+ <div class="tnum" style="font-size:12.5px; color:var(--text-secondary); margin-top:2px;">${esc(a.summaryText)}</div>
+ </div>` : `
  <p style="font-size:13.5px; color:var(--text-secondary); line-height:1.65; margin-bottom:16px;">
- 对方的恋爱原型已锁定为 <strong>${esc(a.arch.name.split(' · ')[0])}</strong>（核心爱语：${esc(a.lm.loveLanguageLabel)}）。<br>
- 你只需花约 2 分钟做完 24 题，不用登录、数据仅留本地，完成后立刻生成两人的<strong>契合度 + 吵架雷区 + 专属情侣约定</strong>。
- </p>
+ 对方的结果已锁定为 <strong>${esc(a.badgeLabel)}</strong>（${esc(a.subLabel)}）。<br>
+ 你只需花约 2–3 分钟测完，不用登录、数据仅留本地，完成后立刻生成两人的<strong>契合度与互补分析</strong>。
+ </p>`}
  <div style="margin:0 auto 16px; max-width:260px;">
- <input id="couple-invite-b-nick" class="couple-nick-input" style="width:100%; text-align:center;" type="text" maxlength="10" placeholder="填写你的昵称（可选，如：小美）" value="${esc(savedNick)}" oninput="saveCoupleNick(this.value)" />
+ <input id="couple-invite-b-nick" class="couple-nick-input" style="width:100%; text-align:center;" type="text" maxlength="10" placeholder="填写你的昵称（可选）" value="${esc(savedNick)}" oninput="saveCoupleNick(this.value)" />
  </div>
  <div style="display:flex; flex-direction:column; gap:10px; max-width:300px; margin:0 auto;">
- <button class="btn btn-primary" type="button" style="height:44px; font-size:15px;" onclick="startCoupleQuizFromInvite()">开始 24 题，解锁合盘 →</button>
+ <button class="btn btn-primary" type="button" style="height:44px; font-size:15px;" onclick="startDuoQuizFromInvite()">${isPk ? '接受战书，立刻开测 →' : '开始测评，解锁合盘 →'}</button>
  <button class="btn btn-secondary btn-sm" type="button" onclick="goLobby()">先去大厅逛逛</button>
  </div>
  </section>
@@ -8662,22 +9132,96 @@
  `;
  }
 
- // Mode B: 完整双人合盘对比报告
  const b = d.partnerB;
- const res = analyzeCoupleLoveMap(a, b);
+ // Mode B1: PK 战报页
+ if (isPk) {
+ const res = analyzeDuoPK(d.testId, a, b);
+ const winBadge = res.winner === 'tie' ? '🤝 旗鼓相当！' : `🏆 ${esc(res.winName)} 胜出`;
  return `
  ${renderTopNav()}
  <main class="report-wrap${AppState._shouldAnimate ? ' animate-enter' : ''}">
  <div class="report-header">
  <div>
- <div class="tnum" style="font-size:12px; font-weight:600; color:var(--text-tertiary); margin-bottom:4px;">PSY-08 · 双人恋爱合盘 · 免服务器直开</div>
+ <div class="tnum" style="font-size:12px; font-weight:600; color:var(--text-tertiary); margin-bottom:4px;">${TESTS[d.testId].code} · ${cfg.label} · 免服务器直开</div>
+ <h1 class="heading-tight" style="font-size:24px; font-weight:700;">${esc(res.nameA)} VS ${esc(res.nameB)}</h1>
+ </div>
+ <div style="display:flex; flex-wrap:wrap; gap:8px;">
+ <button class="btn btn-primary btn-sm" type="button" onclick="openCoupleShareCardModal()">生成战报海报</button>
+ <button class="btn btn-secondary btn-sm" type="button" onclick="copyDuoResultLink('text')">发回给 TA 看</button>
+ <button class="btn btn-secondary btn-sm" type="button" onclick="startDuoQuizFromInvite()">再战一局</button>
+ <button class="btn btn-secondary btn-sm" type="button" onclick="goLobby()">返回首页</button>
+ </div>
+ </div>
+
+ <section class="pk-hero-card">
+ <div class="couple-hero-grid">
+ <div class="couple-partner-col">
+ <span class="couple-partner-badge p-a">${res.winner === 'A' ? '👑 ' : ''}${esc(res.nameA)}</span>
+ ${renderDuoAvatar(d.testId, a, 88)}
+ <div class="couple-partner-arch tnum" style="font-size:20px;">${esc(a.primaryText)}</div>
+ <div class="couple-partner-sub tnum">${esc(a.summaryText)}</div>
+ </div>
+ <div class="couple-score-center">
+ <div class="pk-vs-ring">
+ <span class="pk-vs-text">VS</span>
+ </div>
+ <div>
+ <div class="couple-chem-title">${winBadge}</div>
+ <div style="margin-top:4px;"><span class="badge badge-orange tnum">${esc(res.marginText)}</span></div>
+ </div>
+ </div>
+ <div class="couple-partner-col">
+ <span class="couple-partner-badge p-b">${res.winner === 'B' ? '👑 ' : ''}${esc(res.nameB)}</span>
+ ${renderDuoAvatar(d.testId, b, 88)}
+ <div class="couple-partner-arch tnum" style="font-size:20px;">${esc(b.primaryText)}</div>
+ <div class="couple-partner-sub tnum">${esc(b.summaryText)}</div>
+ </div>
+ </div>
+ </section>
+
+ <div class="deep-report-stack" style="margin-top:16px;">
+ <section class="bento-panel">
+ <div class="report-block-title" style="margin-bottom:10px;"><span>关键指标正面对决</span><span class="badge badge-neutral">绿色为本项胜出</span></div>
+ <div style="display:flex; flex-direction:column; gap:8px;">
+ ${res.rows.map(r => `
+ <div class="pk-table-row">
+ <div class="pk-table-val tnum ${r.win === 'A' ? 'win' : ''}" style="text-align:left;">${esc(r.txtA)}${r.win === 'A' ? ' ✓' : ''}</div>
+ <div class="pk-table-mid">${esc(r.label)}</div>
+ <div class="pk-table-val tnum ${r.win === 'B' ? 'win' : ''}" style="text-align:right;">${r.win === 'B' ? '✓ ' : ''}${esc(r.txtB)}</div>
+ </div>
+ `).join('')}
+ </div>
+ </section>
+ <section class="bento-2col">
+ <div class="bento-panel">
+ <div class="report-block-title"><span>🔥 战局锐评</span><span class="badge badge-orange">Verdict</span></div>
+ <p style="font-size:13.5px; line-height:1.7; color:var(--text-secondary);">${res.commentary}</p>
+ </div>
+ <div class="bento-panel">
+ <div class="report-block-title"><span>💡 提分秘籍</span><span class="badge badge-green">Tip</span></div>
+ <p style="font-size:13.5px; line-height:1.7; color:var(--text-secondary);">${res.tip}</p>
+ </div>
+ </section>
+ </div>
+ </main>
+ `;
+ }
+
+ // Mode B2: Couple 性格合盘报告页（覆盖 lovemap / attachment / mbti / sbti / bigfive）
+ const res = analyzeDuoCouple(d.testId, a, b);
+ return `
+ ${renderTopNav()}
+ <main class="report-wrap${AppState._shouldAnimate ? ' animate-enter' : ''}">
+ <div class="report-header">
+ <div>
+ <div class="tnum" style="font-size:12px; font-weight:600; color:var(--text-tertiary); margin-bottom:4px;">${TESTS[d.testId].code} · ${cfg.label} · 免服务器直开</div>
  <h1 class="heading-tight" style="font-size:24px; font-weight:700;">${esc(res.nameA)} × ${esc(res.nameB)}</h1>
  </div>
  <div style="display:flex; flex-wrap:wrap; gap:8px;">
  <button class="btn btn-primary btn-sm" type="button" onclick="openCoupleShareCardModal()">生成合盘海报</button>
- <button class="btn btn-secondary btn-sm" type="button" onclick="copyCoupleResultLink('text')">发回给 TA 看</button>
+ <button class="btn btn-secondary btn-sm" type="button" onclick="copyDuoResultLink('text')">发回给 TA 看</button>
  <button class="btn btn-secondary btn-sm" type="button" onclick="copyCoupleAiPrompt()">复制 AI 合盘词</button>
- <button class="btn btn-secondary btn-sm" type="button" onclick="startCoupleQuizFromInvite()">重测合盘</button>
+ <button class="btn btn-secondary btn-sm" type="button" onclick="startDuoQuizFromInvite()">重测合盘</button>
  <button class="btn btn-secondary btn-sm" type="button" onclick="goLobby()">返回首页</button>
  </div>
  </div>
@@ -8686,25 +9230,25 @@
  <div class="couple-hero-grid">
  <div class="couple-partner-col">
  <span class="couple-partner-badge p-a">● ${esc(res.nameA)}</span>
- ${renderExpVariantSVG('lovemap', a.arch.id, 98, 98)}
- <div class="couple-partner-arch">${esc(a.arch.name.split(' · ')[0])}</div>
- <div class="couple-partner-sub">${esc(a.lm.loveLanguageLabel)}</div>
+ ${renderDuoAvatar(d.testId, a, 94)}
+ <div class="couple-partner-arch">${esc(a.badgeLabel)}</div>
+ <div class="couple-partner-sub">${esc(a.subLabel)}</div>
  </div>
  <div class="couple-score-center">
  <div class="couple-score-ring">
  <span class="couple-score-num tnum">${res.score}%</span>
- <span class="couple-score-lbl">恋爱契合度</span>
+ <span class="couple-score-lbl">契合度</span>
  </div>
  <div>
  <div class="couple-chem-title">${esc(res.chemTitle)}</div>
- <div style="margin-top:4px; text-align:inherit;"><span class="badge badge-indigo">${esc(res.chemTag)}</span></div>
+ <div style="margin-top:4px;"><span class="badge badge-indigo">${esc(res.chemTag)}</span></div>
  </div>
  </div>
  <div class="couple-partner-col">
  <span class="couple-partner-badge p-b">● ${esc(res.nameB)}</span>
- ${renderExpVariantSVG('lovemap', b.arch.id, 98, 98)}
- <div class="couple-partner-arch">${esc(b.arch.name.split(' · ')[0])}</div>
- <div class="couple-partner-sub">${esc(b.lm.loveLanguageLabel)}</div>
+ ${renderDuoAvatar(d.testId, b, 94)}
+ <div class="couple-partner-arch">${esc(b.badgeLabel)}</div>
+ <div class="couple-partner-sub">${esc(b.subLabel)}</div>
  </div>
  </div>
  </section>
@@ -8712,7 +9256,7 @@
  <div class="deep-report-stack" style="margin-top:16px;">
  <section class="bento-panel">
  <div class="report-block-head" style="margin-bottom:10px;">
- <div class="report-block-title"><span>六维同屏对比（50%）</span></div>
+ <div class="report-block-title"><span>${res.dims.length} 维同屏对比（50%）</span></div>
  <div class="couple-legend-row">
  <span><span class="couple-legend-dot" style="background:#E0648F;"></span>${esc(res.nameA)}</span>
  <span><span class="couple-legend-dot" style="background:#5856D6;"></span>${esc(res.nameB)}</span>
@@ -8739,8 +9283,8 @@
  <div class="couple-dual-track">
  <div class="couple-dual-mid"></div>
  <div class="couple-gap-line" style="left:${leftPct}%; width:${widthPct}%;"></div>
- <div class="couple-dot-a" style="left:${dim.valA}%;" title="${esc(res.nameA)}: ${dim.valA}"></div>
- <div class="couple-dot-b" style="left:${dim.valB}%;" title="${esc(res.nameB)}: ${dim.valB}"></div>
+ <div class="couple-dot-a" style="left:${dim.valA}%;"></div>
+ <div class="couple-dot-b" style="left:${dim.valB}%;"></div>
  </div>
  </div>
  `;
@@ -8750,30 +9294,276 @@
 
  <section class="bento-2col">
  <div class="bento-panel">
- <div class="report-block-title"><span>✨ 最合拍的甜蜜点</span><span class="badge badge-green">Sweet Spots</span></div>
+ <div class="report-block-title"><span>✨ 最合拍的同频点</span><span class="badge badge-green">Sweet Spots</span></div>
  <ul class="bullet-list good">${res.sweetSpots.map(s => `<li>${s}</li>`).join('')}</ul>
  </div>
  <div class="bento-panel">
- <div class="report-block-title"><span>⚡ 吵架雷区与错频预警</span><span class="badge badge-orange">Conflict Alerts</span></div>
+ <div class="report-block-title"><span>⚡ 摩擦雷区与错频预警</span><span class="badge badge-orange">Alerts</span></div>
  <ul class="bullet-list warn">${res.alerts.map(s => `<li>${s}</li>`).join('')}</ul>
  </div>
  </section>
 
  <section class="bento-panel">
- <div class="report-block-title"><span>🛠️ 专属双人相处说明书（3 条情侣约定）</span><span class="badge badge-blue">Couple Pacts</span></div>
+ <div class="report-block-title"><span>🛠️ 专属相处说明书（3 条约定）</span><span class="badge badge-blue">Pacts</span></div>
  <div class="couple-pact-list">
  ${res.pacts.map((p, i) => `<div class="couple-pact-item"><strong class="tnum" style="color:var(--sys-blue); margin-right:6px;">0${i + 1}</strong>${p}</div>`).join('')}
  </div>
  <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:14px; padding-top:12px; border-top:1px solid var(--border-hairline);">
- <span style="font-size:12px; color:var(--text-tertiary);">合盘数据全部编码在当前网址里，不上传服务器；复制发回给对方即可打开同款报告。</span>
+ <span style="font-size:12px; color:var(--text-tertiary);">合盘数据全部编码在网址里，不上传服务器；复制发回给对方即可直开。</span>
  <div style="display:flex; gap:8px; flex-wrap:wrap;">
- <button class="btn btn-secondary btn-sm" type="button" onclick="copyCoupleResultLink('url')">复制结果链接</button>
- <button class="btn btn-primary btn-sm" type="button" onclick="copyCoupleResultLink('text')">复制微信回传文案</button>
+ <button class="btn btn-secondary btn-sm" type="button" onclick="copyDuoResultLink('url')">复制结果链接</button>
+ <button class="btn btn-primary btn-sm" type="button" onclick="copyDuoResultLink('text')">复制微信回传文案</button>
  </div>
  </div>
  </section>
  </div>
  </main>
+ `;
+ }
+
+ // ==========================================================================
+ // 6.95 可选云端账号与同步客户端（Cloudflare Pages Functions + D1）
+ // ==========================================================================
+ const CloudAuth = {
+ state: {
+ checked: false,
+ configured: false,
+ mailEnabled: false,
+ user: null,
+ tab: 'otp', // 'otp' | 'password'
+ pwMode: 'login', // 'login' | 'register'
+ syncing: false,
+ lastSyncAt: 0,
+ cooldown: 0,
+ cooldownTimer: null,
+ msg: '',
+ msgType: '',
+ autoTimer: null
+ },
+ isHttpOrigin() {
+ try { return /^https?:$/i.test(window.location.protocol); } catch (e) { return false; }
+ },
+ async api(path, opts = {}) {
+ const res = await fetch(path, {
+ credentials: 'same-origin',
+ headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
+ ...opts
+ });
+ let data = {};
+ try { data = await res.json(); } catch (e) {}
+ if (!res.ok) throw new Error(data.error || `请求失败 (${res.status})`);
+ return data;
+ },
+ async init() {
+ if (!this.isHttpOrigin()) {
+ this.state.checked = true;
+ this.state.configured = false;
+ return;
+ }
+ try {
+ const data = await this.api('/api/auth/status', { method: 'GET' });
+ this.state.checked = true;
+ this.state.configured = Boolean(data.configured);
+ this.state.mailEnabled = Boolean(data.mailEnabled);
+ this.state.user = data.user || null;
+ this.state.tab = this.state.mailEnabled ? 'otp' : 'password';
+ if (this.state.user) {
+ render();
+ this.syncNow(true);
+ }
+ } catch (e) {
+ this.state.checked = true;
+ this.state.configured = false;
+ }
+ },
+ scheduleAutoSync() {
+ if (!this.state.user || !this.isHttpOrigin()) return;
+ clearTimeout(this.state.autoTimer);
+ this.state.autoTimer = setTimeout(() => this.syncNow(true), 1200);
+ },
+ async syncNow(silent = false) {
+ if (!this.state.user || this.state.syncing || !this.isHttpOrigin()) return;
+ this.state.syncing = true;
+ if (!silent) this.setNotice('正在双向合并本地与云端记录…', '');
+ try {
+ const local = StorageManager.exportBackupObj();
+ const res = await this.api('/api/sync', {
+ method: 'POST',
+ body: JSON.stringify({ records: local.records, seenPool: local.seenPool, nickname: getSavedCoupleNick() || undefined })
+ });
+ if (res.records && typeof res.records === 'object') {
+ StorageManager.saveAll(res.records);
+ }
+ if (res.seenPool && typeof res.seenPool === 'object' && typeof QuestionPoolManager !== 'undefined') {
+ QuestionPoolManager.save(res.seenPool);
+ }
+ this.state.lastSyncAt = res.updatedAt || Date.now();
+ if (!silent) {
+ this.setNotice('同步成功！本地与云端记录已安全合并。', 'ok');
+ showToast('云端档案已双向同步');
+ }
+ render();
+ } catch (e) {
+ if (!silent) this.setNotice(e.message || '同步失败，请稍后重试', 'err');
+ } finally {
+ this.state.syncing = false;
+ }
+ },
+ setNotice(msg, type = '') {
+ this.state.msg = msg;
+ this.state.msgType = type;
+ renderAuthModalBody();
+ },
+ startCooldown(sec = 60) {
+ clearInterval(this.state.cooldownTimer);
+ this.state.cooldown = sec;
+ this.state.cooldownTimer = setInterval(() => {
+ this.state.cooldown -= 1;
+ if (this.state.cooldown <= 0) {
+ this.state.cooldown = 0;
+ clearInterval(this.state.cooldownTimer);
+ }
+ const btn = document.getElementById('auth-send-otp-btn');
+ if (btn) {
+ btn.disabled = this.state.cooldown > 0;
+ btn.textContent = this.state.cooldown > 0 ? `${this.state.cooldown}s 后重发` : '发送验证码';
+ }
+ }, 1000);
+ }
+ };
+
+ function openAuthModal() {
+ const modal = document.getElementById('auth-modal');
+ if (!modal) return;
+ CloudAuth.state.msg = '';
+ CloudAuth.state.msgType = '';
+ renderAuthModalBody();
+ modal.classList.add('open');
+ }
+ function closeAuthModal() {
+ const modal = document.getElementById('auth-modal');
+ if (modal) modal.classList.remove('open');
+ }
+ function setAuthTab(tab) {
+ CloudAuth.state.tab = tab;
+ CloudAuth.state.msg = '';
+ renderAuthModalBody();
+ }
+ function setAuthPwMode(mode) {
+ CloudAuth.state.pwMode = mode;
+ CloudAuth.state.msg = '';
+ renderAuthModalBody();
+ }
+ async function authSendOtp() {
+ const email = (document.getElementById('auth-email-otp')?.value || '').trim();
+ if (!email) { CloudAuth.setNotice('请先输入邮箱地址', 'err'); return; }
+ try {
+ const res = await CloudAuth.api('/api/auth/send-code', { method: 'POST', body: JSON.stringify({ email }) });
+ CloudAuth.startCooldown(res.cooldownSec || 60);
+ CloudAuth.setNotice('6 位验证码已发送至你的邮箱，10 分钟内有效。', 'ok');
+ } catch (e) {
+ CloudAuth.setNotice(e.message, 'err');
+ }
+ }
+ async function authVerifyOtp() {
+ const email = (document.getElementById('auth-email-otp')?.value || '').trim();
+ const code = (document.getElementById('auth-code-otp')?.value || '').trim();
+ const nickname = (document.getElementById('auth-nick-otp')?.value || '').trim();
+ try {
+ const res = await CloudAuth.api('/api/auth/verify-code', { method: 'POST', body: JSON.stringify({ email, code, nickname }) });
+ CloudAuth.state.user = res.user;
+ if (nickname) saveCoupleNick(nickname);
+ showToast('登录成功，正在同步档案…');
+ renderAuthModalBody();
+ render();
+ await CloudAuth.syncNow(false);
+ } catch (e) {
+ CloudAuth.setNotice(e.message, 'err');
+ }
+ }
+ async function authSubmitPassword() {
+ const email = (document.getElementById('auth-email-pw')?.value || '').trim();
+ const password = document.getElementById('auth-pass-pw')?.value || '';
+ const nickname = (document.getElementById('auth-nick-pw')?.value || '').trim();
+ const path = CloudAuth.state.pwMode === 'register' ? '/api/auth/register' : '/api/auth/login';
+ try {
+ const res = await CloudAuth.api(path, { method: 'POST', body: JSON.stringify({ email, password, nickname }) });
+ CloudAuth.state.user = res.user;
+ if (nickname) saveCoupleNick(nickname);
+ showToast(CloudAuth.state.pwMode === 'register' ? '注册并登录成功！' : '欢迎回来！');
+ renderAuthModalBody();
+ render();
+ await CloudAuth.syncNow(false);
+ } catch (e) {
+ CloudAuth.setNotice(e.message, 'err');
+ }
+ }
+ async function authLogout() {
+ try { await CloudAuth.api('/api/auth/logout', { method: 'POST' }); } catch (e) {}
+ CloudAuth.state.user = null;
+ CloudAuth.state.lastSyncAt = 0;
+ showToast('已退出登录，本地记录已完整保留');
+ closeAuthModal();
+ render();
+ }
+ function renderAuthModalBody() {
+ const host = document.getElementById('auth-modal-body');
+ if (!host) return;
+ const st = CloudAuth.state;
+ const noticeHtml = st.msg ? `<div class="auth-notice ${st.msgType}">${esc(st.msg)}</div>` : '';
+
+ if (st.user) {
+ const totalLocal = StorageManager.getTotalCount();
+ const syncStr = st.lastSyncAt ? fmtShort(st.lastSyncAt) : '待同步';
+ host.innerHTML = `
+ ${noticeHtml}
+ <div class="auth-notice ok">
+ <div><strong>已登录：</strong>${esc(st.user.email)}</div>
+ <div style="font-size:12px; color:var(--text-secondary); margin-top:4px;">本地共 ${totalLocal} 条记录 · 上次同步：${syncStr}</div>
+ </div>
+ <div class="share-actions-row">
+ <button class="btn btn-primary" type="button" onclick="CloudAuth.syncNow(false)">立即双向同步</button>
+ <button class="btn btn-secondary" type="button" onclick="authLogout()">退出登录</button>
+ </div>
+ <div class="share-status-hint">退出登录不会删除本机已保存的测评记录。</div>
+ `;
+ return;
+ }
+
+ const setupHint = !st.configured
+ ? `<div class="auth-notice warn">当前为<strong>纯本地模式</strong>（${CloudAuth.isHttpOrigin() ? '云端 D1 数据库尚未绑定' : '本地文件预览'}）。所有数据正常存本机；按仓库 <code>CLOUDFLARE_SETUP.md</code> 绑定 D1 与 <code>AUTH_SECRET</code> 后即自动启用云同步。</div>`
+ : '';
+
+ const otpDisabledNote = (st.configured && !st.mailEnabled)
+ ? `<div class="auth-notice warn">验证码邮件暂未启用（需在 Cloudflare 配置 <code>RESEND_API_KEY</code>），可先切到「邮箱密码」注册登录。</div>`
+ : '';
+
+ const bodyForm = st.tab === 'otp' ? `
+ ${otpDisabledNote}
+ <div class="auth-field"><label>邮箱地址</label><input id="auth-email-otp" class="auth-input" type="email" placeholder="you@example.com" /></div>
+ <div class="auth-field"><label>6 位验证码</label><div class="auth-otp-row"><input id="auth-code-otp" class="auth-input tnum" type="text" maxlength="6" placeholder="输入邮件中的 6 位数字" /><button id="auth-send-otp-btn" class="btn btn-secondary btn-sm" style="height:40px; white-space:nowrap; flex-shrink:0;" type="button" ${st.cooldown > 0 ? 'disabled' : ''} onclick="authSendOtp()">${st.cooldown > 0 ? `${st.cooldown}s 后重发` : '发送验证码'}</button></div></div>
+ <div class="auth-field"><label>昵称（可选，新用户自动创建账号）</label><input id="auth-nick-otp" class="auth-input" type="text" maxlength="12" placeholder="如：小林" value="${esc(getSavedCoupleNick())}" /></div>
+ <button class="btn btn-primary" style="width:100%; height:42px;" type="button" onclick="authVerifyOtp()">验证并登录</button>
+ ` : `
+ <div class="share-theme-seg" style="margin-bottom:12px;">
+ <button class="share-theme-btn ${st.pwMode === 'login' ? 'active' : ''}" type="button" onclick="setAuthPwMode('login')">已有账号登录</button>
+ <button class="share-theme-btn ${st.pwMode === 'register' ? 'active' : ''}" type="button" onclick="setAuthPwMode('register')">注册新账号</button>
+ </div>
+ <div class="auth-field"><label>邮箱地址</label><input id="auth-email-pw" class="auth-input" type="email" placeholder="you@example.com" /></div>
+ <div class="auth-field"><label>密码（至少 6 位）</label><input id="auth-pass-pw" class="auth-input" type="password" placeholder="请输入密码" /></div>
+ ${st.pwMode === 'register' ? `<div class="auth-field"><label>昵称（可选）</label><input id="auth-nick-pw" class="auth-input" type="text" maxlength="12" placeholder="如：小林" value="${esc(getSavedCoupleNick())}" /></div>` : ''}
+ <button class="btn btn-primary" style="width:100%; height:42px;" type="button" onclick="authSubmitPassword()">${st.pwMode === 'register' ? '注册并登录同步' : '登录并同步'}</button>
+ `;
+
+ host.innerHTML = `
+ ${setupHint}
+ ${noticeHtml}
+ <div class="share-theme-seg" style="margin-bottom:14px;">
+ <button class="share-theme-btn ${st.tab === 'otp' ? 'active' : ''}" type="button" onclick="setAuthTab('otp')">邮箱验证码</button>
+ <button class="share-theme-btn ${st.tab === 'password' ? 'active' : ''}" type="button" onclick="setAuthTab('password')">邮箱密码</button>
+ </div>
+ ${bodyForm}
+ <div class="share-status-hint" style="margin-top:12px;">登录后会自动把本机记录合并进云端，不覆盖任何已有结果。</div>
  `;
  }
 
@@ -9444,16 +10234,6 @@
  payload.itemIds = d.items.map(i => i.id);
  payload.poolCycled = Boolean(d.poolInfo && d.poolInfo.cycled);
  const rec = StorageManager.addRecord(d.testId, payload);
- if (d.testId === 'lovemap') {
- const inv = getPendingCoupleInvite();
- if (inv && inv.codeA) {
- const myNick = getSavedCoupleNick() || '我';
- const codeB = encodeCoupleCode(pct, myNick);
- setPendingCoupleInvite(null, null);
- openCoupleView(inv.codeA, codeB, { replaceHash: true });
- return;
- }
- }
  openReport(d.testId, rec.id);
  }
 
@@ -11810,21 +12590,7 @@
  </ul>
  </div>
  </section>
- <section id="couple-invite-card" class="couple-invite-card">
- <div class="report-block-head" style="margin-bottom:6px;">
- <div class="report-block-title"><span>💌 邀请对象 / 好友双人恋爱合盘</span></div>
- <span class="badge badge-indigo">免服务器 · 微信直开</span>
- </div>
- <p style="font-size:13px; color:var(--text-secondary); line-height:1.6;">
- 你的 6 维恋爱分会被安全编码进链接里（不上传任何服务器）。发给微信里的 TA 测完 24 题，立刻生成你们俩的<strong>契合度 + 吵架预警 + 情侣约定</strong>。
- </p>
- <div class="couple-invite-row">
- <input id="couple-nick-input" class="couple-nick-input" type="text" maxlength="10" placeholder="你的昵称（可选，如：小林）" value="${esc(getSavedCoupleNick())}" oninput="saveCoupleNick(this.value)" />
- <button class="btn btn-primary btn-sm" type="button" onclick="copyCoupleInvite('text')">复制微信邀请文案 + 链接</button>
- <button class="btn btn-secondary btn-sm" type="button" onclick="copyCoupleInvite('url')">仅复制链接</button>
- </div>
- </section>
- <section class="bento-panel">
+<section class="bento-panel">
  <div class="report-block-title"><span>Top 3 亲密原型相似度排行</span><span class="badge badge-neutral">Cosine Match</span></div>
  <div style="display:flex; flex-direction:column; gap:12px;">
  ${lm.top3.map((item, i) => `
@@ -14605,14 +15371,69 @@
  async function renderCoupleShareCardToCanvas(cd, theme) {
  const dark = theme === 'dark';
  const pal = dark ? SHARE_PALETTES.dark : SHARE_PALETTES.light;
- const res = analyzeCoupleLoveMap(cd.partnerA, cd.partnerB);
+ const cfg = DUO_CONFIGS[cd.testId || 'lovemap'];
+ const isPk = cd.mode === 'pk';
  const FONT = '-apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Display", "Hiragino Sans GB", "Microsoft YaHei", sans-serif';
  const W = 540, H = 744, SCALE = 2;
  const canvas = document.createElement('canvas');
  canvas.width = W * SCALE; canvas.height = H * SCALE;
  const ctx = canvas.getContext('2d');
  ctx.scale(SCALE, SCALE);
+ const drawRR = (x, y, w, h, r) => {
+ ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+ ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
+ ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+ };
+ const strip = (s) => String(s || '').replace(/<[^>]+>/g, '');
 
+ if (isPk) {
+ const res = analyzeDuoPK(cd.testId, cd.partnerA, cd.partnerB);
+ ctx.fillStyle = dark ? '#141210' : '#FAF5EE';
+ ctx.fillRect(0, 0, W, H);
+ drawRR(22, 22, W - 44, H - 44, 24);
+ ctx.fillStyle = pal.cardBg; ctx.fill();
+ ctx.strokeStyle = dark ? 'rgba(255,180,76,0.28)' : 'rgba(217,119,6,0.22)'; ctx.lineWidth = 1.4; ctx.stroke();
+ ctx.font = `700 12px ${FONT}`; ctx.fillStyle = dark ? '#FCD34D' : '#D97706'; ctx.textAlign = 'left';
+ ctx.fillText(`SELF LAB · ${TESTS[cd.testId].code} ${cfg.label}`, 44, 58);
+ ctx.fillStyle = pal.textTertiary; ctx.textAlign = 'right'; ctx.fillText(fmtCardDate(Date.now()), W - 44, 58);
+ ctx.textAlign = 'center'; ctx.font = `800 22px ${FONT}`; ctx.fillStyle = pal.textPrimary;
+ ctx.fillText(`${res.nameA}  VS  ${res.nameB}`, W / 2, 108);
+ ctx.beginPath(); ctx.arc(W / 2, 186, 46, 0, Math.PI * 2);
+ ctx.fillStyle = dark ? 'rgba(255,159,10,0.16)' : 'rgba(255,232,198,0.82)'; ctx.fill();
+ ctx.strokeStyle = dark ? '#FCD34D' : '#D97706'; ctx.lineWidth = 3; ctx.stroke();
+ ctx.font = `900 26px ${FONT}`; ctx.fillStyle = dark ? '#FCD34D' : '#D97706'; ctx.fillText('VS', W / 2, 195);
+ ctx.font = `800 24px ${FONT}`; ctx.fillStyle = dark ? '#FF9EC2' : '#B83568'; ctx.fillText(cd.partnerA.primaryText, 118, 184);
+ ctx.fillStyle = dark ? '#B8B0FF' : '#4A48BD'; ctx.fillText(cd.partnerB.primaryText, W - 118, 184);
+ ctx.font = `600 12px ${FONT}`; ctx.fillStyle = pal.textSecondary;
+ ctx.fillText(res.nameA, 118, 208); ctx.fillText(res.nameB, W - 118, 208);
+ ctx.font = `800 18px ${FONT}`; ctx.fillStyle = pal.textPrimary;
+ ctx.fillText(res.winner === 'tie' ? '🤝 旗鼓相当打成平手' : `🏆 ${res.winName} 胜出（${res.marginText}）`, W / 2, 268);
+ let ry = 304;
+ res.rows.forEach(r => {
+ drawRR(44, ry, W - 88, 52, 12); ctx.fillStyle = dark ? 'rgba(255,255,255,0.05)' : '#F5F5F7'; ctx.fill();
+ ctx.font = `800 16px ${FONT}`; ctx.textAlign = 'left'; ctx.fillStyle = r.win === 'A' ? (dark ? '#4ADE80' : '#15803D') : pal.textPrimary;
+ ctx.fillText(r.txtA + (r.win === 'A' ? ' ✓' : ''), 62, ry + 32);
+ ctx.font = `600 12px ${FONT}`; ctx.textAlign = 'center'; ctx.fillStyle = pal.textTertiary; ctx.fillText(r.label, W / 2, ry + 31);
+ ctx.font = `800 16px ${FONT}`; ctx.textAlign = 'right'; ctx.fillStyle = r.win === 'B' ? (dark ? '#4ADE80' : '#15803D') : pal.textPrimary;
+ ctx.fillText((r.win === 'B' ? '✓ ' : '') + r.txtB, W - 62, ry + 32);
+ ry += 64;
+ });
+ const drawPkBox = (y, title, text, bg, tc) => {
+ drawRR(44, y, W - 88, 72, 12); ctx.fillStyle = bg; ctx.fill();
+ ctx.textAlign = 'left'; ctx.font = `700 12px ${FONT}`; ctx.fillStyle = tc; ctx.fillText(title, 58, y + 22);
+ ctx.font = `400 12px ${FONT}`; ctx.fillStyle = pal.textSecondary;
+ wrapCanvasText(ctx, strip(text), W - 116, 2).forEach((ln, i) => ctx.fillText(ln, 58, y + 43 + i * 18));
+ };
+ drawPkBox(552, '🔥 战局锐评', res.commentary, dark ? 'rgba(255,149,0,0.12)' : 'rgba(255,149,0,0.10)', dark ? '#FDBA74' : '#B45309');
+ drawPkBox(638, '💡 提分秘籍', res.tip, dark ? 'rgba(52,199,135,0.12)' : 'rgba(52,199,135,0.10)', dark ? '#7EE2BE' : '#1D7458');
+ ctx.textAlign = 'center'; ctx.font = `500 10.5px ${FONT}`; ctx.fillStyle = pal.textTertiary;
+ ctx.fillText('self-lab.pages.dev · 纯前端零上传 · 发给好友继续挑战', W / 2, H - 10);
+ const dataUrl = canvas.toDataURL('image/png');
+ const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
+ return { dataUrl, blob, width: canvas.width, height: canvas.height, filename: `SelfLab_PK_${cd.testId}_${fmtFileDate(Date.now())}.png` };
+ }
+
+ const res = analyzeDuoCouple(cd.testId || 'lovemap', cd.partnerA, cd.partnerB);
  // Background
  ctx.fillStyle = dark ? '#12101B' : '#F8F2F6';
  ctx.fillRect(0, 0, W, H);
@@ -14627,11 +15448,6 @@
 
  // Main Card
  const pad = 22;
- const drawRR = (x, y, w, h, r) => {
- ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
- ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r);
- ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
- };
  drawRR(pad, pad, W - pad * 2, H - pad * 2, 24);
  ctx.fillStyle = pal.cardBg; ctx.fill();
  ctx.strokeStyle = dark ? 'rgba(255,158,194,0.22)' : 'rgba(200,75,122,0.16)'; ctx.lineWidth = 1.2; ctx.stroke();
@@ -14640,7 +15456,7 @@
  ctx.font = `700 12px ${FONT}`;
  ctx.fillStyle = dark ? '#FF9EC2' : '#C84B7A';
  ctx.textAlign = 'left';
- ctx.fillText('SELF LAB · PSY-08 双人恋爱合盘', 44, 58);
+ ctx.fillText(`SELF LAB · ${TESTS[cd.testId || 'lovemap'].code} ${cfg.label}`, 44, 58);
  ctx.fillStyle = pal.textTertiary; ctx.textAlign = 'right';
  ctx.fillText(fmtCardDate(Date.now()), W - 44, 58);
 
@@ -14662,9 +15478,9 @@
  // Side Archetype Labels
  ctx.font = `700 13px ${FONT}`;
  ctx.fillStyle = dark ? '#FF9EC2' : '#B83568';
- ctx.fillText(cd.partnerA.arch.name.split(' · ')[0], 118, 174);
+ ctx.fillText(String(cd.partnerA.badgeLabel || '').slice(0, 8), 118, 174);
  ctx.fillStyle = dark ? '#B8B0FF' : '#4A48BD';
- ctx.fillText(cd.partnerB.arch.name.split(' · ')[0], W - 118, 174);
+ ctx.fillText(String(cd.partnerB.badgeLabel || '').slice(0, 8), W - 118, 174);
  ctx.font = `500 10.5px ${FONT}`; ctx.fillStyle = pal.textTertiary;
  ctx.fillText(res.nameA, 118, 194);
  ctx.fillText(res.nameB, W - 118, 194);
@@ -14679,7 +15495,7 @@
  // Legend
  ctx.font = `600 11.5px ${FONT}`; ctx.textAlign = 'left';
  ctx.fillStyle = pal.textSecondary;
- ctx.fillText('六维恋爱光谱对比', 44, 300);
+ ctx.fillText(`${res.dims.length} 维光谱同屏对比`, 44, 300);
  ctx.textAlign = 'right';
  ctx.fillStyle = dark ? '#FF9EC2' : '#C84B7A';
  ctx.fillText(`● ${res.nameA}`, W - 122, 300);
@@ -14705,11 +15521,10 @@
  ctx.strokeStyle = pal.cardBg; ctx.lineWidth = 1.8; ctx.stroke();
  ctx.beginPath(); ctx.arc(xB, ty + 4, 6.2, 0, Math.PI * 2); ctx.fillStyle = '#5856D6'; ctx.fill();
  ctx.strokeStyle = pal.cardBg; ctx.lineWidth = 1.8; ctx.stroke();
- by += 42;
+ by += res.dims.length <= 2 ? 78 : (res.dims.length <= 4 ? 58 : (res.dims.length === 5 ? 48 : 42));
  });
 
- // Strip HTML tags for canvas text
- const strip = (s) => String(s || '').replace(/<[^>]+>/g, '');
+
  const drawNoteBox = (y, title, text, bg, titleColor) => {
  drawRR(44, y, W - 88, 66, 12); ctx.fillStyle = bg; ctx.fill();
  ctx.textAlign = 'left'; ctx.font = `700 11.5px ${FONT}`; ctx.fillStyle = titleColor;
@@ -14727,7 +15542,7 @@
 
  const dataUrl = canvas.toDataURL('image/png');
  const blob = await new Promise(r => canvas.toBlob(r, 'image/png'));
- const filename = `SelfLab_Couple_${res.score}pct_${fmtFileDate(Date.now())}.png`;
+ const filename = `SelfLab_Couple_${cd.testId || 'lovemap'}_${res.score}pct_${fmtFileDate(Date.now())}.png`;
  return { dataUrl, blob, width: canvas.width, height: canvas.height, filename };
  }
 
@@ -16362,7 +17177,7 @@
  return;
  }
 
- const tid = (view === 'couple') ? 'lovemap' : ((view === 'source') ? (AppState.sourceTestId || AppState.activeTestId) : AppState.activeTestId);
+ const tid = (view === 'couple' && AppState.duoViewData) ? AppState.duoViewData.testId : ((view === 'source') ? (AppState.sourceTestId || AppState.activeTestId) : AppState.activeTestId);
  if (!tid || !TESTS[tid]) {
  BgCanvasEngine.stop();
  document.body.removeAttribute('data-mbti-fam');
@@ -16420,9 +17235,9 @@
  }
  }
 
- if (view === 'couple' && AppState.coupleViewData && AppState.coupleViewData.partnerA) {
- ctxMeta.variantId = AppState.coupleViewData.partnerA.arch.id;
- ctxMeta.pillRight = AppState.coupleViewData.partnerB ? '双人恋爱合盘' : '合盘邀请';
+ if (view === 'couple' && AppState.duoViewData && AppState.duoViewData.partnerA) {
+ ctxMeta.variantId = AppState.duoViewData.partnerA.visualId;
+ ctxMeta.pillRight = DUO_CONFIGS[AppState.duoViewData.testId] ? DUO_CONFIGS[AppState.duoViewData.testId].label : '双人对比';
  }
  const vt = getExpVariantTheme(tid, ctxMeta.variantId);
  ctxMeta.vt = vt;
@@ -16482,6 +17297,9 @@
  <div class="nav-actions">
  <button class="pill-stat tnum ${isHist ? 'active' : ''}" onclick="openHistory()" title="查看自我观测档案与历史记录">
  <span>已观测</span><strong>${total}</strong><span>次</span>${ICONS.chevron}
+ </button>
+ <button class="nav-auth-btn" type="button" onclick="openAuthModal()" title="可选账号登录与跨设备云同步">
+ ${(typeof CloudAuth !== 'undefined' && CloudAuth.state.user) ? `<span class="auth-dot"></span><span>${esc((CloudAuth.state.user.nickname || CloudAuth.state.user.email.split('@')[0]).slice(0, 6))}</span>` : `<span>登录</span>`}
  </button>
  <button id="theme-toggle-btn" class="icon-btn theme-toggle-btn ${dark ? 'is-sun' : 'is-moon'} ${isSys ? '' : 'is-manual'} ${ThemeManager.justToggled ? 'just-toggled' : ''}" onclick="ThemeManager.toggle()" title="${tip}" aria-label="${tip}">${dark ? ICONS.sun : ICONS.moon}<span class="theme-sys-dot" aria-hidden="true"></span></button>
  </div>
@@ -16739,6 +17557,17 @@
  </div>
  </div>
 
+ ${(() => {
+ if (typeof CloudAuth === 'undefined') return '';
+ const u = CloudAuth.state.user;
+ return `<div class="cloud-sync-bar">
+ <span>${u ? `<span class="auth-dot" style="margin-right:6px;"></span>已登录 <strong>${esc(u.email)}</strong>${CloudAuth.state.lastSyncAt ? ` · 上次同步 ${fmtShort(CloudAuth.state.lastSyncAt)}` : ''}` : '当前记录仅存本机浏览器 · 可选邮箱登录开启跨设备云同步'}</span>
+ <div style="display:flex; gap:8px; flex-wrap:wrap;">
+ ${u ? `<button class="btn btn-secondary btn-sm" type="button" onclick="CloudAuth.syncNow(false)">立即同步</button>` : ''}
+ <button class="btn ${u ? 'btn-secondary' : 'btn-primary'} btn-sm" type="button" onclick="openAuthModal()">${u ? '账号管理' : '登录 / 同步'}</button>
+ </div>
+ </div>`;
+ })()}
  <section class="kpi-grid" style="grid-template-columns:repeat(3, minmax(0, 1fr)); margin-bottom:22px;">
  <div class="kpi-card">
  <div class="kpi-label">累计观测次数</div>
@@ -17421,7 +18250,13 @@
  <div id="stage-counter" class="tnum" style="justify-self:end; font-size:12px; font-weight:600; color:var(--text-secondary);">${counter}</div>
  </div>
  </header>
- <main class="stage-main"><div class="card stage-card ${d.phase === 'intro' ? 'stage-card-wide' : ''}${AppState._shouldAnimate ? ' animate-enter' : ''}">${body}</div></main>
+ <main class="stage-main"><div class="card stage-card ${d.phase === 'intro' ? 'stage-card-wide' : ''}${AppState._shouldAnimate ? ' animate-enter' : ''}">${(() => {
+ if (d.phase === 'intro' || typeof DUO_CONFIGS === 'undefined' || !DUO_CONFIGS[t.id]) return '';
+ const pInv = getPendingDuoInvite();
+ if (!pInv || pInv.testId !== t.id) return '';
+ const isPk = DUO_CONFIGS[t.id].mode === 'pk';
+ return `<div class="couple-stage-banner"><span>${isPk ? `⚔️ 正在接受「<strong>${esc(pInv.partnerA.name || 'TA')}</strong>」的战书（对方：${esc(pInv.partnerA.summaryText)}）· 完成后自动判胜负` : `💌 正在与「<strong>${esc(pInv.partnerA.name || 'TA')}</strong>」双人合盘 · 完成后自动出对比`}</span><button class="btn btn-secondary btn-sm" type="button" onclick="cancelCouplePending()">取消</button></div>`;
+ })()}${body}</div></main>
  `;
  }
 
@@ -17709,10 +18544,7 @@
  }
  const item = d.items[d.idx];
  const curVal = d.answers[d.idx];
- const pendingInv = (d.testId === 'lovemap') ? getPendingCoupleInvite() : null;
- const invBanner = pendingInv ? `<div class="couple-stage-banner"><span>💌 正在为与「<strong>${esc(pendingInv.partnerA.name || 'TA')}</strong>」的双人合盘作答 · 完成后自动出契合度</span><button class="btn btn-secondary btn-sm" type="button" onclick="cancelCouplePending()">取消合盘</button></div>` : '';
  return `
- ${invBanner}
  <div style="min-height:84px; display:flex; align-items:center; margin-bottom:20px;">
  <h3 style="font-size:19px; font-weight:600; line-height:1.5;">${item.t}</h3>
  </div>
@@ -17775,7 +18607,7 @@
  </div>
  <div style="display:flex; flex-wrap:wrap; gap:8px;">
  ${renderSourceBtn(t.id)}
- ${t.id === 'lovemap' ? `<button class="btn btn-primary btn-sm" type="button" onclick="scrollToCoupleInvite()">💌 邀 TA 合盘</button>` : ''}
+ ${(typeof DUO_CONFIGS !== 'undefined' && DUO_CONFIGS[t.id]) ? `<button class="btn btn-primary btn-sm" type="button" onclick="scrollToDuoInvite()">${DUO_CONFIGS[t.id].cta}</button>` : ''}
  <button class="btn btn-secondary btn-sm" type="button" onclick="openExportModal('single', '${t.id}', '${cur.id}', 'prompt')">导出复盘</button>
  <button class="btn btn-secondary btn-sm" type="button" onclick="handleSharePlaceholder()">分享结果</button>
  <button class="btn btn-secondary btn-sm" onclick="goLobby()">返回首页</button>
@@ -17792,6 +18624,7 @@
  ${renderReportTheaterCard(t.id, cur, cmp, cmpSelect)}
 
  ${renderDeepReport(t.id, cur)}
+ ${(typeof DUO_CONFIGS !== 'undefined' && DUO_CONFIGS[t.id]) ? renderDuoInviteCardHTML(t.id) : ''}
  </main>
  `;
  }
@@ -17865,6 +18698,7 @@
  if (e.key === 'Escape') {
  if (typeof closeShareCardModal === 'function') closeShareCardModal();
  if (typeof closeExportModal === 'function') closeExportModal();
+ if (typeof closeAuthModal === 'function') closeAuthModal();
  const cm = document.getElementById('confirm-modal');
  if (cm && cm.classList.contains('open')) { cm.classList.remove('open'); AppState.pendingModalFn = null; }
  }
@@ -17875,6 +18709,7 @@
  ThemeManager.init();
  bindMicroInteractions();
  Router.bind();
+ if (typeof CloudAuth !== 'undefined') CloudAuth.init();
  if (window.location.hash && window.location.hash !== '#' && window.location.hash !== '#/') {
  Router.resolve();
  } else {
