@@ -540,7 +540,7 @@
  margin-bottom: 36px;
  }
  @media (max-width: 960px) { .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
- @media (max-width: 640px) { .bento-grid { grid-template-columns: 1fr; } }
+ @media (max-width: 640px) { .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
  /* Bento 独立动画插画展示卡（今日大脑微剧场） */
  .showcase-card {
@@ -3627,6 +3627,60 @@
  gap: 8px;
  flex-wrap: wrap;
  margin-bottom: 10px;
+ }
+
+ /* 移动端双列紧凑大厅布局（desktop > 640px 完全不变） */
+ @media (max-width: 640px) {
+ .container { padding: 16px 12px 44px; }
+ .hero { margin-bottom: 12px; gap: 10px; }
+ .hero h1 { font-size: 22px; margin-bottom: 4px; }
+ .hero p { font-size: 12.5px; line-height: 1.45; }
+ .hero-scene-card { padding: 10px 12px; gap: 10px; border-radius: 14px; }
+ .hero-scene-card svg { width: 52px; height: 42px; flex-shrink: 0; }
+ #hero-motto-text { font-size: 12px !important; line-height: 1.4 !important; }
+ .segmented-wrap {
+ display: flex;
+ flex-wrap: nowrap;
+ justify-content: space-between;
+ overflow-x: auto;
+ -webkit-overflow-scrolling: touch;
+ scrollbar-width: none;
+ gap: 2px;
+ padding: 3px;
+ margin-bottom: 12px;
+ border-radius: 12px;
+ }
+ .segmented-wrap::-webkit-scrollbar { display: none; }
+ .seg-btn { flex: 1 0 auto; font-size: 11px; padding: 6px 6px; border-radius: 9px; white-space: nowrap; text-align: center; }
+ .bento-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 24px; }
+ .showcase-card, .onboard-card { grid-column: 1 / -1; padding: 14px; min-height: auto; gap: 12px; }
+ .onboard-card h2 { font-size: 17px !important; line-height: 1.32 !important; }
+ .onboard-card p { font-size: 12px !important; line-height: 1.48 !important; }
+ .onboard-step { padding: 10px 11px; gap: 8px; }
+ .showcase-stage { height: 148px; }
+ .exp-card { padding: 12px 11px 10px; min-height: 0; border-radius: 16px; }
+ .exp-card-top { align-items: center; margin-bottom: 8px; gap: 6px; }
+ .exp-card .line-icon-box { width: 34px; height: 34px; border-radius: 10px; }
+ .exp-card .line-icon-box svg { width: 18px; height: 18px; }
+ .exp-meta-tags .code-tag { display: none; }
+ .exp-meta-tags .badge { font-size: 10px; padding: 2px 6px; white-space: nowrap; }
+ .exp-title { font-size: 14.5px; line-height: 1.28; margin-bottom: 4px; }
+ .exp-desc {
+ font-size: 11.5px;
+ line-height: 1.42;
+ margin-bottom: 8px;
+ display: -webkit-box;
+ -webkit-line-clamp: 2;
+ -webkit-box-orient: vertical;
+ overflow: hidden;
+ }
+ .card-art-strip { height: 46px; margin-bottom: 8px; border-radius: 10px; }
+ .card-art-strip svg { max-height: 40px; width: auto; max-width: 92%; }
+ .exp-footer { padding-top: 8px; gap: 4px; }
+ .exp-footer > div:first-child { display: flex; align-items: center; }
+ .exp-footer .badge { font-size: 10px; padding: 2px 6px; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+ .exp-footer > div:first-child > span { font-size: 10.5px !important; white-space: nowrap; }
+ .exp-cta { font-size: 11.5px; gap: 1px; }
  }
 
  </style>
@@ -15575,9 +15629,17 @@
 
  function renderLobby() {
  const catOrder = { cognition: 0, decision: 1, focus: 2, personality: 3 };
+ const persOrder = { lovemap: 0, attachment: 1, mbti: 2, sbti: 3, bigfive: 4, darktriad: 5, enneagram: 6, riasec: 7 };
  const list = Object.values(TESTS)
  .filter(t => AppState.filterCat === 'all' || t.cat === AppState.filterCat)
- .sort((a, b) => (catOrder[a.cat] ?? 9) - (catOrder[b.cat] ?? 9));
+ .sort((a, b) => {
+ const cDiff = (catOrder[a.cat] ?? 9) - (catOrder[b.cat] ?? 9);
+ if (cDiff !== 0) return cDiff;
+ if (a.cat === 'personality' && b.cat === 'personality') {
+ return (persOrder[a.id] ?? 99) - (persOrder[b.id] ?? 99);
+ }
+ return 0;
+ });
  const segs = CATEGORIES.map(c => `<button class="seg-btn tnum ${AppState.filterCat === c.id ? 'active' : ''}" onclick="setFilter('${c.id}')">${c.label} (${c.count})</button>`).join('');
 
  const cards = list.map(t => {
